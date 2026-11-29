@@ -138,9 +138,9 @@
     wow: 'wow',
     surprise: 'wow',
     surprised: 'wow',
-    sad: 'normal',
-    cry: 'normal',
-    angry: 'normal',
+    sad: 'cry',
+    cry: 'cry',
+    angry: 'cry',
     sleep: 'normal'
   };
 
