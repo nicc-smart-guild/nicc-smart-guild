@@ -124,7 +124,7 @@
   var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';
 
   // ตั้งค่า IP Address ของ ESP32 (ต้องมี http:// นำหน้า และตรงกับ Serial Monitor)
-  var ROBOT_LED_IP = 'http://172.20.10.2';
+  var ROBOT_LED_IP = 'http://192.168.1.45';
   var EMOTION_MAP = {
     normal: 'normal',
     idle: 'normal',
