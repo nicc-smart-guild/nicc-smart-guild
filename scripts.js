@@ -846,6 +846,8 @@ var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYC
     var page = state.page;
     document.body.classList.toggle('robot', ROBOT_MODE);
     document.body.classList.toggle('robot-home', ROBOT_MODE && page === 'home');
+    document.body.classList.toggle('robot-chat', ROBOT_MODE && page === 'chat');
+    if (ROBOT_MODE) { document.body.setAttribute('data-ui', 'robot-v2'); ensureRobotShell(); }
     var top = PAGES[page] ? PAGES[page].top : '';
     var bottomKey = BOTTOM.indexOf(page) >= 0 ? page : (top ? 'more' : '');
 
@@ -998,14 +1000,23 @@ var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYC
   /* ---------- หน้าหลักโหมดหุ่นยนต์ (ตัวอักษรน้อย ปุ่มใหญ่ แตะง่ายบนจอ 13.3 นิ้วแนวนอน) ---------- */
   var ROBOT_ROOMS = [['registrar', 'ทะเบียน', 'admission'], ['finance', 'การเงิน', 'certificate'], ['activity', 'กิจกรรม', 'calendar']];
   function renderRobotHome() {
-    var tiles = [['programs', 'หลักสูตร', 'programs'], ['career', 'แนะแนว', 'opportunities'], ['admission', 'สมัครเรียน', 'admission'], ['news', 'ข่าวสาร', 'news']];
     return '<section class="rb" aria-label="หน้าหลักน้อง NICC">' +
       '<div class="rb-bubble">สวัสดี! มีอะไรให้น้องช่วยไหม</div>' +
       '<button type="button" class="rb-mascot" data-action="robot-poke" aria-label="ทักทายน้อง NICC">' + mascot('welcome', 420, { float: true, live: true, deco: true }) + '</button>' +
-      '<a class="rb-talk" href="?page=chat" data-nav="chat">' + icon('mic') + '<span>คุยกับน้อง</span></a>' +
-      '<nav class="rb-dock" aria-label="เมนูหลัก">' +
-      tiles.map(function (t) { return '<a class="rb-btn" href="?page=' + t[0] + '" data-nav="' + t[0] + '">' + icon(t[2]) + '<span>' + t[1] + '</span></a>'; }).join('') +
-      '<button type="button" class="rb-btn rb-btn-go" data-action="robot-guide">' + icon('map') + '<span>พาไป</span></button></nav></section>';
+      '<a class="rb-talk" href="?page=chat" data-nav="chat">' + icon('mic') + '<span>คุยกับน้อง</span></a></section>';
+  }
+  /* แถบเมนูล่างแบบแอปหุ่นยนต์ (ใช้ทุกหน้า แทนเมนูเว็บไซต์เดิม) */
+  function ensureRobotShell() {
+    var items = [['chat', 'ถาม AI', 'chat'], ['programs', 'หลักสูตร', 'programs'], ['career', 'แนะแนว', 'opportunities'], ['admission', 'สมัครเรียน', 'admission'], ['news', 'ข่าวสาร', 'news']];
+    var el = document.getElementById('rb-dock');
+    if (!el) {
+      el = document.createElement('nav');
+      el.id = 'rb-dock'; el.className = 'rb-shell-dock'; el.setAttribute('aria-label', 'เมนูหลัก');
+      el.innerHTML = items.map(function (t) { return '<a class="rb-btn" href="?page=' + t[0] + '" data-nav="' + t[0] + '">' + icon(t[2]) + '<span>' + t[1] + '</span></a>'; }).join('') +
+        '<button type="button" class="rb-btn rb-btn-go" data-action="robot-guide">' + icon('map') + '<span>พาไป</span></button>';
+      document.body.appendChild(el);
+    }
+    [].forEach.call(el.querySelectorAll('[data-nav]'), function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === state.page); });
   }
   function openRobotGuide() {
     openModal('<div class="rb-guide"><h2 id="modal-title">ให้น้องพาไปที่ไหนดี</h2><div class="rb-rooms">' +
