@@ -131,8 +131,8 @@ var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYC
   // ตั้งค่า IP Address ของ ESP32 (ดูจาก Serial Monitor ตอนเปิดเครื่อง)
   var ROBOT_LED_IP = 'http://192.168.1.45'; 
 
-  // โหมดหน้าจอหุ่นยนต์: ตั้ง true ในเวอร์ชันที่ติดบนหุ่น หรือเปิดด้วย ?robot=1 (จำไว้ในเครื่อง) / ปิดด้วย ?robot=0
-  var ROBOT_MODE_DEFAULT = false;
+  // โหมดหน้าจอหุ่นยนต์: เปิดเป็นค่าเริ่มต้น (true) ถ้าอยากให้เว็บปกติสำหรับมือถือ ให้ตั้งเป็น false หรือเปิดชั่วคราวด้วย ?robot=0 / ?robot=1
+  var ROBOT_MODE_DEFAULT = true;
   var ROBOT_MODE = (function () {
     var on = ROBOT_MODE_DEFAULT;
     try {
