@@ -1,3 +1,8 @@
+// 1. ตั้งค่า URL ของ ESP32 (ต้องมี http:// นำหน้า และใช้ IP ที่ได้จาก Serial Monitor จริง)
+var ROBOT_LED_IP = 'http://192.168.1.45';
+
+// รายการ mode ที่รองรับให้ตรงกับฝั่ง ESP32
+var VALID_EMOTIONS = ['happy', 'sad', 'angry', 'surprised', 'love', 'neutral', 'sleep'];
 (function () {
   'use strict';
 
@@ -121,37 +126,30 @@
     }
     return id;
   }
-  var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';
+var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';
 
-  // ตั้งค่า IP Address ของ ESP32 (ต้องมี http:// นำหน้า และตรงกับ Serial Monitor)
-  var ROBOT_LED_IP = 'http://172.20.10.12';
-  var EMOTION_MAP = {
-    normal: 'normal',
-    idle: 'normal',
-    neutral: 'normal',
-    happy: 'happy',
-    greet: 'happy',
-    smile: 'happy',
-    like: 'happy',
-    love: 'love',
-    heart: 'love',
-    wow: 'wow',
-    surprise: 'wow',
-    surprised: 'wow',
-    sad: 'cry',
-    cry: 'cry',
-    angry: 'cry',
-    sleep: 'normal'
-  };
+  // ตั้งค่า IP Address ของ ESP32 (ดูจาก Serial Monitor ตอนเปิดเครื่อง)
+  var ROBOT_LED_IP = 'http://192.168.1.45'; 
+
+  // โหมดหน้าจอหุ่นยนต์: ตั้ง true ในเวอร์ชันที่ติดบนหุ่น หรือเปิดด้วย ?robot=1 (จำไว้ในเครื่อง) / ปิดด้วย ?robot=0
+  var ROBOT_MODE_DEFAULT = false;
+  var ROBOT_MODE = (function () {
+    var on = ROBOT_MODE_DEFAULT;
+    try {
+      var p = (location.search.match(/[?&]robot=([01])/) || [])[1];
+      if (p === '1') localStorage.setItem('nicc_robot', '1');
+      else if (p === '0') { localStorage.removeItem('nicc_robot'); on = false; }
+      if (localStorage.getItem('nicc_robot') === '1') on = true;
+    } catch (e) { /* ไม่รองรับ */ }
+    return on;
+  })();
 
   function sendRobotEmotion(mode) {
     if (!ROBOT_LED_IP) return;
-    var key = String(mode || 'normal').toLowerCase().trim();
-    var emo = EMOTION_MAP[key] || 'normal';
-    fetch(ROBOT_LED_IP + '/emotion?type=' + encodeURIComponent(emo), {
+    // ยิงคำสั่งแบบ Fire-and-forget เพื่อไม่ให้หน่วงการทำงานของเว็บแอป
+    fetch(ROBOT_LED_IP + '/emotion?type=' + encodeURIComponent(({ idle: 'normal', neutral: 'normal', surprised: 'wow' })[mode] || mode), {
       method: 'GET',
-      mode: 'no-cors',
-      cache: 'no-store'
+      mode: 'cors'
     }).catch(function () {
       // ข้าม Error กรณีบอร์ดยังไม่ได้เปิดหรืออยู่นอกวง Wi-Fi
     });
@@ -196,9 +194,9 @@
     return '<circle cx="' + x + '" cy="' + y + '" r="10.5" fill="#1655FF"/><circle cx="' + x + '" cy="' + y + '" r="8" fill="#FFFFFF" stroke="#9DB9EC" stroke-width="1.5"/>';
   }
   function mEye(cx, ry, hx, hy) {
-    return '<ellipse cx="' + cx + '" cy="102" rx="14" ry="' + (ry + 3) + '" fill="#3EB7F7" opacity=".5" filter="url(#mgGlow)"/>' +
+    return '<g class="m-eye"><ellipse cx="' + cx + '" cy="102" rx="14" ry="' + (ry + 3) + '" fill="#3EB7F7" opacity=".5" filter="url(#mgGlow)"/>' +
            '<ellipse cx="' + cx + '" cy="102" rx="10" ry="' + ry + '" fill="#2FD0FF"/>' +
-           '<ellipse cx="' + (cx + hx) + '" cy="' + (102 + hy) + '" rx="3.5" ry="4.5" fill="#FFFFFF" opacity=".92"/>';
+           '<ellipse cx="' + (cx + hx) + '" cy="' + (102 + hy) + '" rx="3.5" ry="4.5" fill="#FFFFFF" opacity=".92"/></g>';
   }
   function mEyes(kind) {
     var s = 'fill="none" stroke="#2FD0FF" stroke-width="5" stroke-linecap="round"';
@@ -317,7 +315,7 @@
       back: '<g transform="translate(188 86)"><rect x="-8" y="-20" width="5" height="13" rx="2" fill="#FFC629" stroke="#E8A800" stroke-width="1.5"/><rect x="3" y="-20" width="5" height="13" rx="2" fill="#FFC629" stroke="#E8A800" stroke-width="1.5"/>' +
         '<rect x="-14" y="-8" width="28" height="30" rx="8" fill="#FFFFFF" stroke="#1655FF" stroke-width="2.5"/><polygon points="3,-2 -7,10 0,10 -4,19 8,6 1,6" fill="#16B890" stroke="#0C8A5E" stroke-width="1.2" stroke-linejoin="round"/>' +
         '<path d="M0 22 q0 12 -2 20" fill="none" stroke="#0B2E8A" stroke-width="5" stroke-linecap="round"/></g>' +
-        '<path d="M164 70 q-10 -4 -14 -14 M212 70 q8 -4 10 -12" stroke="#16B890" stroke-width="3" fill="none" stroke-linecap="round"/>' };
+        '<path d="M164 70 q-10 -4 -14 -14 M212 70 q8 -4 10 -12" stroke="#16B890" stroke-width="3" fill="none" stroke-linecap="round"/>' },
     POSES.electric = { eyes: 'happy', mouth: 'open', L: mArm('M46 172 Q30 192 38 208') + mHand(38, 208), R: mRaiseR(),
       hat: mHardHat('#2A6BFF', '#0B2E8A', '#5C8CFF', '<polygon points="70,34 62,50 69,50 65,60 77,45 70,45 74,34" fill="#FFC629" stroke="#E8A800" stroke-width="1"/>'),
       back: '<circle cx="188" cy="92" r="27" fill="#FFF4D1"/><polygon points="196,64 172,96 186,96 180,122 206,88 191,88 199,64" fill="#FFC629" stroke="#E8A800" stroke-width="2.5" stroke-linejoin="round"/>' };
@@ -385,7 +383,7 @@
     var ratio = isHead ? 142 / 144 : 230 / 210;
     var w = size || 160, h = Math.round(w * ratio);
     var a11y = opts.deco ? 'aria-hidden="true"' : 'role="img" aria-label="' + esc(POSE_LABEL[key]) + '"';
-    var s = '<svg class="mascot' + (opts.float ? ' mascot-float' : '') + '" viewBox="' + vb + '" width="' + w + '" height="' + h + '" ' + a11y + ' focusable="false" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="mascot' + (opts.float ? ' mascot-float' : '') + (opts.live ? ' mascot-live' : '') + '" viewBox="' + vb + '" width="' + w + '" height="' + h + '" ' + a11y + ' focusable="false" xmlns="http://www.w3.org/2000/svg">';
     if (!isHead) {
       s += '<ellipse cx="100" cy="224" rx="46" ry="5" fill="#0B2E8A" opacity=".12"/>';
       s += '<path d="M62 150h76a14 14 0 0 1 14 14v38a16 16 0 0 1-16 16H64a16 16 0 0 1-16-16v-38a14 14 0 0 1 14-14z" fill="url(#mgBody)" stroke="#BFD3F5" stroke-width="2"/>';
@@ -846,6 +844,8 @@
     var view = $('#view');
     if (!view) return;
     var page = state.page;
+    document.body.classList.toggle('robot', ROBOT_MODE);
+    document.body.classList.toggle('robot-home', ROBOT_MODE && page === 'home');
     var top = PAGES[page] ? PAGES[page].top : '';
     var bottomKey = BOTTOM.indexOf(page) >= 0 ? page : (top ? 'more' : '');
 
@@ -861,7 +861,7 @@
     });
     document.title = (PAGES[page] ? PAGES[page].t + ' | ' : '') + 'NICC Smart Guild';
 
-    var needsData = ['chat', 'design'].indexOf(page) < 0;
+    var needsData = ['chat', 'design'].indexOf(page) < 0 && !(ROBOT_MODE && page === 'home');   // หน้าหุ่นยนต์ไม่ต้องรอข้อมูล แสดงได้ทันทีแม้เน็ตหลุด
     var html;
     if (state.loading && needsData) html = renderLoading();
     else if (state.error && needsData && state.error.type !== 'nobackend') html = renderError();
@@ -995,8 +995,37 @@
   }
 
   /* ---------- Home ---------- */
+  /* ---------- หน้าหลักโหมดหุ่นยนต์ (ตัวอักษรน้อย ปุ่มใหญ่ แตะง่ายบนจอ 13.3 นิ้วแนวนอน) ---------- */
+  var ROBOT_ROOMS = [['registrar', 'ทะเบียน', 'admission'], ['finance', 'การเงิน', 'certificate'], ['activity', 'กิจกรรม', 'calendar']];
+  function renderRobotHome() {
+    var tiles = [['programs', 'หลักสูตร', 'programs'], ['career', 'แนะแนว', 'opportunities'], ['admission', 'สมัครเรียน', 'admission'], ['news', 'ข่าวสาร', 'news']];
+    return '<section class="rb" aria-label="หน้าหลักน้อง NICC">' +
+      '<div class="rb-bubble">สวัสดี! มีอะไรให้น้องช่วยไหม</div>' +
+      '<button type="button" class="rb-mascot" data-action="robot-poke" aria-label="ทักทายน้อง NICC">' + mascot('welcome', 420, { float: true, live: true, deco: true }) + '</button>' +
+      '<a class="rb-talk" href="?page=chat" data-nav="chat">' + icon('mic') + '<span>คุยกับน้อง</span></a>' +
+      '<nav class="rb-dock" aria-label="เมนูหลัก">' +
+      tiles.map(function (t) { return '<a class="rb-btn" href="?page=' + t[0] + '" data-nav="' + t[0] + '">' + icon(t[2]) + '<span>' + t[1] + '</span></a>'; }).join('') +
+      '<button type="button" class="rb-btn rb-btn-go" data-action="robot-guide">' + icon('map') + '<span>พาไป</span></button></nav></section>';
+  }
+  function openRobotGuide() {
+    openModal('<div class="rb-guide"><h2 id="modal-title">ให้น้องพาไปที่ไหนดี</h2><div class="rb-rooms">' +
+      ROBOT_ROOMS.map(function (r) { return '<button type="button" class="rb-btn" data-action="robot-go" data-room="' + r[0] + '">' + icon(r[2]) + '<span>' + r[1] + '</span></button>'; }).join('') +
+      '</div></div>');
+  }
+  function robotGo(room) {
+    var r = ROBOT_ROOMS.filter(function (x) { return x[0] === room; })[0];
+    if (!r) return;
+    closeModal();
+    sendRobotEmotion('love');
+    // คำสั่งนำทาง: ฝั่งหุ่นยังไม่มี endpoint นี้ (จะทำในขั้นต่อไป) ส่งไปก่อนโดยไม่รอผล
+    if (ROBOT_LED_IP) fetch(ROBOT_LED_IP + '/navigate?to=' + encodeURIComponent(room), { mode: 'cors' }).catch(function () { /* ข้าม */ });
+    showToast('ตามน้องมาเลย · ห้อง' + r[1]);
+  }
+
   function renderHome() {
+    if (ROBOT_MODE) return renderRobotHome();
     var d = D(), s = d.settings || {};
+
     var tiles = [
       ['chat', 'ถาม AI', 'chat', 'ตอบทุกคำถาม'], ['programs', 'หลักสูตร', 'programs', 'ค้นหาสาขา'],
       ['career', 'แนะแนว', 'opportunities', 'สำรวจความสนใจ'], ['admission', 'สมัครเรียน', 'admission', 'รอบรับสมัคร'],
@@ -1170,13 +1199,23 @@
 
   /* ============================================================
    * NICC Card Quest v2 — แนะแนวแบบเกมการ์ดตามหลัก Holland (RIASEC)
+   * ------------------------------------------------------------
+   * หลักการให้คะแนน (ปรับค่าได้ที่ค่าคงที่ด้านล่าง)
+   *   1) จับคู่โดยตรง   : การ์ด → programs/departments × weight (ตามชีต CareerQuestions)
+   *   2) ความสอดคล้อง RIASEC: โปรไฟล์ความสนใจของผู้เล่น เทียบกับรหัส Holland 3 ตัวของแต่ละสาขา
+   *   3) คะแนนรวม = 55% (1) + 45% (2)  แสดงเป็น "ความสอดคล้อง %" (สูงสุด 98%)
+   *   4) ตัวกรองระดับ    : ผู้เล่นเลือก ปวช. (จบ ม.3) หรือ ปวส. (จบ ม.6/ปวช.) → แปลงสาขาให้ตรงระดับ
+   *   5) โหมดเลือก 2 ใบ  : ใบแรก ×1, ใบสอง ×0.6   โหมดตัดทิ้ง: ลบคะแนน ×0.6
+   * ฟิลด์ที่ใช้ได้ใน options_json (ไม่ใส่ก็ได้ ระบบมีค่าสำรอง):
+   *   [..options..]  หรือ  { "stage":"ชื่อด่าน", "mode":"pick|avoid", "pick":2, "options":[..] }
+   *   option: label, title, desc, image_url, theme, pose, programs[], departments[], weight, riasec{R,I,A,S,E,C: 0-3}
    * ============================================================ */
-  var QUEST_MAX_ROUNDS = 12;
-  var QUEST_PICK_DELAY = 700;
-  var QUEST_THINK_MS = 2600;
-  var QUEST_ALTS = 3;
-  var QUEST_SECOND = 0.6;
-  var QUEST_AVOID = 0.6;
+  var QUEST_MAX_ROUNDS = 12;    // จำนวนรอบสูงสุดต่อเกม
+  var QUEST_PICK_DELAY = 700;   // ms ค้างให้เห็นการ์ดที่เลือกก่อนไปรอบถัดไป
+  var QUEST_THINK_MS = 2600;    // ms หน้าประมวลผล
+  var QUEST_ALTS = 3;           // จำนวนสาขารองที่แสดง
+  var QUEST_SECOND = 0.6;       // น้ำหนักการ์ดใบที่ 2 (โหมดเลือกหลายใบ)
+  var QUEST_AVOID = 0.6;        // น้ำหนักลบของการ์ดที่ตัดทิ้ง
   var QUEST_W_DIRECT = 0.55, QUEST_W_FIT = 0.45;
 
   var QUEST_THEMES = [
@@ -1196,6 +1235,7 @@
     E: { name: 'นำและโน้มน้าว', short: 'นักขับเคลื่อน', theme: 'gold', desc: 'ชอบเป็นผู้นำ วางแผน และขับเคลื่อนให้งานสำเร็จ' },
     C: { name: 'เป็นระบบ ละเอียด', short: 'นักจัดระบบ', theme: 'sky', desc: 'ชอบความเป็นระเบียบ ละเอียด และทำตามขั้นตอน' }
   };
+  /* รหัส Holland (เรียงจากเด่นสุด) ของแต่ละสาขา — จับจากชื่อสาขา/แผนก; ใส่ชื่อคอลัมน์ holland ในชีต Programs เพื่อกำหนดเองได้ */
   var QUEST_HOLLAND = [
     [/บริการยานยนต์/, 'RES'], [/ยานยนต์ไฟฟ้า/, 'RIC'], [/ช่างยนต์|เครื่องกล|จักรกล/, 'RIC'],
     [/กลโรงงาน|การผลิต/, 'RCI'], [/ไฟฟ้า|ช่างไฟ/, 'RIC'], [/ก่อสร้าง/, 'RCE'],
@@ -1289,6 +1329,7 @@
     qArr(o.departments).forEach(function (did) { progs.forEach(function (p) { if (String(p.department_id) === did) hit[p.id] = 1; }); });
     return Object.keys(hit);
   }
+  /* แปลงสาขาที่การ์ดชี้ไป ให้เป็นสาขาในระดับที่ผู้เล่นเลือก (เช่น ช่างยนต์ ปวช. → เทคนิคเครื่องกล ปวส. ของแผนกเดียวกัน) */
   function qTargets(o, level) {
     var progs = D().programs || [], out = {};
     qHits(o).forEach(function (id) {
@@ -1302,6 +1343,7 @@
     });
     return Object.keys(out);
   }
+  /* เวกเตอร์ความสนใจของการ์ด: ใช้ riasec ในการ์ด ถ้าไม่มีให้เฉลี่ยจากรหัส Holland ของสาขาที่การ์ดชี้ไป */
   function qOptVec(o) {
     var v = qZero(), tags = o && o.riasec, any = false;
     if (tags && typeof tags === 'object') {
@@ -1337,6 +1379,7 @@
     return { vec: vec, order: order, max: vec[order[0]] || 0, sum: sum, top: order.filter(function (L) { return vec[L] > 0; }).slice(0, 3) };
   }
 
+  /* ---------- คำนวณผล ---------- */
   function questScore() {
     var deck = questDeck(), s = questState(), level = s.level, progs = D().programs || [];
     var direct = {}, rounds = {}, why = {}, dumped = {}, ideal = 0, answered = 0;
@@ -1360,7 +1403,7 @@
       });
     });
     var profile = questProfile(), ids = Object.keys(direct).filter(function (id) { return direct[id] > 0; });
-    if (!ids.length) {
+    if (!ids.length) {   // ข้อมูลการ์ดไม่ได้ผูกสาขา → ใช้ความสอดคล้อง RIASEC อย่างเดียว
       ids = progs.filter(function (p) { var l = qLvl(p); return qCode(p) && (!level || !l || l === level); }).map(function (p) { return p.id; });
     }
     var ranked = ids.map(function (id) {
@@ -1375,7 +1418,8 @@
     return { ranked: ranked, profile: profile, answered: answered, total: deck.length, level: level };
   }
 
-  function questOptTheme(o, idx) {
+  /* ---------- ธีม / ท่าทางของการ์ด ---------- */
+  function questOptTheme(o, idx) {   // คืน [ดัชนีธีม, ล็อกสีหรือไม่]
     var k = themeIndex(String((o && o.theme) || '').toLowerCase());
     if (k >= 0) return [k, true];
     var v = qOptVec(o), best = '', max = 0;
@@ -1386,7 +1430,7 @@
     for (i = 0; i < rules.length; i++) if (rules[i][0].test(text)) return [themeIndex(rules[i][1]), false];
     return [idx % QUEST_THEMES.length, false];
   }
-  function questRoundThemes(q) {
+  function questRoundThemes(q) {   // การ์ดที่สีไม่ล็อก จะเลี่ยงสีซ้ำกันในรอบเดียวกัน
     var used = {}, L = QUEST_THEMES.length, info = q.options.map(function (o, i) { return questOptTheme(o, i); });
     info.forEach(function (x) { if (x[1]) used[x[0]] = 1; });
     return info.map(function (x) {
@@ -1430,6 +1474,7 @@
     return { names: names, idx: idx };
   }
 
+  /* ---------- Render ---------- */
   function questSwitchBar(toQuest) {
     return '<div class="quest-switch">' + (toQuest
       ? '<button type="button" class="btn btn-accent btn-sm" data-action="quest-mode">' + icon('chat', 'sm') + 'สลับไปเล่นโหมดจั่วการ์ด</button>'
@@ -1576,6 +1621,7 @@
       '<p class="q-note">ตอบ ' + r.answered + ' จาก ' + r.total + ' รอบ' + (r.level ? ' • ระดับ ' + esc(r.level) : '') + ' • ผลเป็นข้อเสนอแนะเบื้องต้นจากความสนใจ ไม่ใช่การประเมินความสามารถ</p></section>';
   }
 
+  /* ---------- ตัวควบคุมหลัก (แทนชื่อเดิม renderCareerBody; ของเดิมคือ renderCareerClassic) ---------- */
   function renderCareerBody() {
     var box = $('#career-body');
     if (!box) return;
@@ -1620,6 +1666,7 @@
     state.quest = freshQuest('quest', 'pick', level);
     questShow(true);
   }
+  /* อัปเดตการ์ด/มิเตอร์/คำพูดน้องนิคทันทีที่แตะ โดยไม่วาดหน้าใหม่ (ลื่นบน iPad) */
   function questPaint(q, cur, cheer) {
     var grid = $('#qgrid'), need = qNeed(q);
     if (grid) {
@@ -1675,7 +1722,13 @@
     questShow(true);
   }
 
-  /* ---------- Kiosk ---------- */
+  /* ---------- Kiosk: รีเซ็ตเกม/หน้าเว็บเมื่อระบบสั่งหรือไม่มีการใช้งาน ----------
+   * ทางที่ระบบภายนอกสั่งรีเซ็ตได้:
+   *   1) document.dispatchEvent(new CustomEvent('nicc:kiosk-reset'))   → รีเซ็ตทุกอย่างและกลับหน้าหลัก
+   *   2) window.NICCKiosk.reset()                                      → เหมือนข้อ 1
+   *   3) window.NICCKiosk.resetQuest()                                 → รีเซ็ตเฉพาะเกม
+   * ตั้งเวลาไม่มีการใช้งานอัตโนมัติ (ไม่บังคับ): ชีต Settings คีย์ kiosk_idle_seconds (≥ 15) หรือ window.NICC_KIOSK_IDLE_SEC
+   */
   var kiosk = { bound: false, timer: 0 };
   function resetQuest() {
     questClearTimers();
@@ -1713,13 +1766,14 @@
       kiosk.bound = true;
       document.addEventListener('nicc:kiosk-reset', kioskReset);
       ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { document.addEventListener(ev, kioskArm, { passive: true }); });
-      window.addEventListener('pageshow', function (e) { if (e.persisted) resetQuest(); });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) resetQuest(); });   // กลับมาจาก bfcache
       window.NICCKiosk = { reset: kioskReset, resetQuest: resetQuest };
     }
     kioskArm();
   }
 
   /* ---------- สมัครเรียน: ภาพประกาศ + ตัวอย่างเอกสาร ---------- */
+  /* ลิงก์ Google Drive / Docs → ลิงก์ฝังดูในหน้าเว็บ (preview) และลิงก์ดาวน์โหลด */
   function driveInfo(url) {
     var u = safeUrl(url), m;
     if (!u) return null;
@@ -2192,12 +2246,15 @@
     if (!q || s.busy) return;
     if (q.length > 500) { showToast('คำถามยาวเกินไป (ไม่เกิน 500 ตัวอักษร)', 'err'); return; }
     stopSpeaking();
+    // ประวัติสนทนาล่าสุด (ไม่รวมข้อความที่ผิดพลาด) ให้ AI เข้าใจคำถามต่อเนื่อง
+    var hist = s.messages.filter(function (m) { return !m.error && m.text; }).slice(-6)
+      .map(function (m) { return { role: m.role === 'ai' ? 'model' : 'user', text: String(m.text).slice(0, 400) }; });
     s.messages.push({ role: 'user', text: q });
     s.busy = true;
     var input = $('#chat-input');
     if (input) { input.value = ''; autoGrow(input); }
     redrawChat();
-    callServer('askAI', q, s.sessionId).then(function (res) {
+    callServer('askAI', q, s.sessionId, hist).then(function (res) {
       if (res && res.ok) {
         s.messages.push({ role: 'ai', text: res.answer, mode: res.mode, sources: res.sources || [], sample: !!res.sample, logId: res.logId || '', reaction: '' });
       } else {
@@ -2234,6 +2291,7 @@
       navigate(el.getAttribute('data-nav'), q ? { q: q } : {});
       return;
     }
+    // ปุ่มที่มีทั้ง data-action อยู่ภายในการ์ดที่มี data-action: ใช้ตัวในสุดเสมอ (closest)
     switch (action) {
       case 'program': openProgram(el.getAttribute('data-id')); break;
       case 'img-view': openRoundImage(el.getAttribute('data-id')); break;
@@ -2244,7 +2302,7 @@
         break;
       case 'news': openNews(el.getAttribute('data-id')); break;
       case 'open-link':
-        if (e.target.closest && e.target.closest('a[href]')) break;
+        if (e.target.closest && e.target.closest('a[href]')) break;   // กดที่ลิงก์โดยตรง ให้เบราว์เซอร์เปิดเอง ไม่เปิดซ้ำ
         var href = safeUrl(el.getAttribute('data-href'));
         if (href) { try { window.open(href, '_blank', 'noopener'); } catch (err) { showToast('เปิดลิงก์ไม่ได้ กรุณาลองกดปุ่ม “อ่านเพิ่มเติม”', 'err'); } }
         break;
@@ -2261,7 +2319,14 @@
         if (res) res.innerHTML = newsList();
         break;
       case 'chat-ask': sendChat(el.getAttribute('data-text')); break;
+      case 'robot-poke':
+        sendRobotEmotion('happy');
+        el.classList.add('poked'); setTimeout(function () { el.classList.remove('poked'); }, 800);
+        break;
+      case 'robot-guide': openRobotGuide(); break;
+      case 'robot-go': robotGo(el.getAttribute('data-room')); break;
       case 'voice-toggle': setVoice(!voice.on); break;
+
       case 'voice-mic': startListening(); break;
       case 'mic-help-close': hideMicHelp(); break;
       case 'open-tab':
@@ -2302,6 +2367,7 @@
         state.career = { i: 0, answers: [], done: false };
         renderCareerBody();
         break;
+      /* ---- NICC Card Quest ---- */
       case 'quest-start': questStart(el.getAttribute('data-level') || ''); break;
       case 'quest-pick': questPick(Number(el.getAttribute('data-idx'))); break;
       case 'quest-prev': questPrev(); break;
