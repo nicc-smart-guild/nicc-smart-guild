@@ -5,13 +5,19 @@
   if (getComputedStyle(document.documentElement).getPropertyValue('--navy')) b.remove();
   else b.textContent = 'ไม่พบไฟล์ styles.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
 })();
-console.log('NICC Robot UI v5');
+console.log('NICC Robot UI v6');
 /* ===== ตั้งค่า ===== */
 const GAS = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';                       // Google Apps Script Web App (askAI / getBootstrap)
 const ROBOT_API = 'http://192.168.1.45';     // ที่อยู่ตัวควบคุมหุ่น — เปลี่ยนให้ตรงของจริง
 const IDLE_MS = 90000;                       // ไม่มีใครแตะนานเท่านี้ -> น้องนิกหลับ
 
 const $ = s => document.querySelector(s);
+/* โทนสี: ค่าเริ่มต้น = ฟ้า/น้ำเงินกรม/เทาขาว ; ?theme=ai = ม่วง-น้ำเงิน-เข้ม (จำไว้ในเครื่อง) */
+(function () {
+  let t = (location.search.match(/[?&]theme=(\w+)/) || [])[1];
+  try { if (t) localStorage.setItem('nick_theme', t); else t = localStorage.getItem('nick_theme'); } catch (e) {}
+  document.body.classList.toggle('theme-ai', t === 'ai');
+})();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nick = $('#nick'), bn = $('#bn'), bnw = $('#bnw'), bu = $('#bu'), buT = $('#buT'), mouth = $('#nk-m'), talkBtn = $('#talk');
 let sid = 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
