@@ -5,11 +5,11 @@
   if (getComputedStyle(document.documentElement).getPropertyValue('--navy')) b.remove();
   else b.textContent = 'ไม่พบไฟล์ styles.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
 })();
-console.log('NICC Robot UI v4');
+console.log('NICC Robot UI v5');
 /* ===== ตั้งค่า ===== */
 const GAS = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';                       // Google Apps Script Web App (askAI / getBootstrap)
 const ROBOT_API = 'http://192.168.1.45';     // ที่อยู่ตัวควบคุมหุ่น — เปลี่ยนให้ตรงของจริง
-const IDLE_MS = 90000;                       // ไม่มีใครแตะนานเท่านี้ -> น้องนิคหลับ
+const IDLE_MS = 90000;                       // ไม่มีใครแตะนานเท่านี้ -> น้องนิกหลับ
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,7 +22,7 @@ const setFace = f => { nick.dataset.f = f; };
 const touch = () => { lastAct = Date.now(); };
 const post = (action, args) => fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, args }) }).then(r => r.json());
 
-/* ----- ปากน้องนิคขยับ + คลื่นเสียง + นาฬิกา ----- */
+/* ----- ปากน้องนิกขยับ + คลื่นเสียง + นาฬิกา ----- */
 function drawMouth(o) {
   if (o < .06) { mouth.setAttribute('d', 'M88 120 Q100 130 112 120'); mouth.setAttribute('fill', 'none'); return; }
   mouth.setAttribute('d', 'M86 118 Q100 ' + (118 + o * 26) + ' 114 118 Z'); mouth.setAttribute('fill', '#2FD0FF');
@@ -45,6 +45,7 @@ function say(text, o) {
   o = o || {}; stopSay(); touch(); closePanel();
   const show = String(text).replace(/\*\*/g, '').replace(/^\s*[-*•]\s+/gm, '• ');
   bnw.hidden = false; bnw.classList.remove('dots'); bn.textContent = '';
+  bnw.classList.remove('pop'); void bnw.offsetWidth; bnw.classList.add('pop'); bn.classList.toggle('ctr', show.length < 70);   // เด้งขึ้นเบาๆ ทุกครั้งที่ข้อความเปลี่ยน
   const clean = show.replace(/[•*_`#>]/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/\s+/g, ' ').trim();
   const dur = Math.max(1600, clean.length * 80), t0 = performance.now();
   speaking = true; document.body.classList.add('talking'); setFace(o.face || 'joy'); if (o.emo) emo(o.emo);
@@ -118,7 +119,7 @@ function sampleBadge() { return ''; }
 function navBtn(page, label, cls) { return '<button type="button" class="btn ' + (cls || 'btn-primary') + '" data-open="' + esc(page) + '">' + esc(label) + '</button>'; }
 function resetQuest() { questClearTimers(); state.quest = null; }
 function renderCareerClassic() {
-  $('#career-body').innerHTML = '<div class="empty">ยังไม่มีเกมการ์ดในชีต CareerQuestions<br>ให้น้องนิคช่วยแนะนำสายอาชีพแทนนะครับ<br><button class="btn" data-ask="ช่วยแนะนำสายอาชีพหน่อย">ให้น้องแนะนำ</button></div>';
+  $('#career-body').innerHTML = '<div class="empty">ยังไม่มีเกมการ์ดในชีต CareerQuestions<br>ให้น้องนิกช่วยแนะนำสายอาชีพแทนนะครับ<br><button class="btn" data-ask="ช่วยแนะนำสายอาชีพหน่อย">ให้น้องแนะนำ</button></div>';
 }
 
   var POSE_LABEL = {
@@ -410,7 +411,7 @@ function renderCareerClassic() {
     [/เมคคาทรอนิกส์|หุ่นยนต์|อัตโนมัติ/, 'robot']
   ];
   var QUEST_CHEERS = [
-    'ใบนี้น่าสนใจมาก! น้องนิคจดไว้แล้ว', 'เลือกได้ใจจริงๆ ไปต่อกัน!', 'เริ่มเห็นตัวตนของคุณแล้วนะ', 'ว้าว ตรงกับที่น้องนิคเดาเลย!'
+    'ใบนี้น่าสนใจมาก! น้องนิกจดไว้แล้ว', 'เลือกได้ใจจริงๆ ไปต่อกัน!', 'เริ่มเห็นตัวตนของคุณแล้วนะ', 'ว้าว ตรงกับที่น้องนิกเดาเลย!'
   ];
   var QUEST_CHEERS_AVOID = [
     'โอเค ตัดใบนี้ออก! การรู้ว่าไม่ชอบก็สำคัญ', 'ตัดสินใจได้เด็ดขาดมาก', 'ข้อมูลนี้ช่วยให้ผลแม่นขึ้นเยอะเลย'
@@ -654,7 +655,7 @@ function renderCareerClassic() {
       '<div class="qi-art"><div class="qi-deck" aria-hidden="true"><i class="t-sky"></i><i class="t-gold"></i><i class="t-blue"></i></div>' + mascot('career', 170, { float: true, deco: true }) + '</div>' +
       '<div class="qi-text"><span class="qbadge">NICC Card Quest</span>' +
       '<h2 id="qh" tabindex="-1">จั่วการ์ด ค้นหาสาขาที่ใช่</h2>' +
-      '<p>ผจญภัย ' + st.names.length + ' ด่าน รวม ' + n + ' รอบ ใช้เวลาประมาณ ' + mins + ' นาที น้องนิคจะวิเคราะห์ความสนใจของคุณตามหลัก Holland (RIASEC) แล้วจับคู่กับสาขาของวิทยาลัย</p>' +
+      '<p>ผจญภัย ' + st.names.length + ' ด่าน รวม ' + n + ' รอบ ใช้เวลาประมาณ ' + mins + ' นาที น้องนิกจะวิเคราะห์ความสนใจของคุณตามหลัก Holland (RIASEC) แล้วจับคู่กับสาขาของวิทยาลัย</p>' +
       '<ul class="qi-points"><li>เลือกการ์ดที่ใช่</li><li>ตัดการ์ดที่ไม่ใช่</li><li>ลองสถานการณ์จริง</li></ul>' +
       '<div class="btn-row">' + btns + '<button type="button" class="btn btn-ghost" data-action="quest-classic">ตอบแบบคำถามปกติ</button></div></div></section>';
   }
@@ -696,7 +697,7 @@ function renderCareerClassic() {
   }
   function questThinkHtml(n) {
     return '<section class="quest quest-think" role="status" aria-live="polite">' + mascot('thinking', 150, { float: true, deco: true }) +
-      '<h2>น้องนิคกำลังวิเคราะห์ให้คุณ…</h2>' +
+      '<h2>น้องนิกกำลังวิเคราะห์ให้คุณ…</h2>' +
       '<ul class="qsteps"><li style="--d:0s">รวมคะแนนจากการ์ดทั้ง ' + n + ' รอบ</li><li style="--d:.8s">เทียบกับรหัสความสนใจ (RIASEC) ของแต่ละสาขา</li><li style="--d:1.6s">จัดอันดับและเตรียมการ์ดผลลัพธ์</li></ul>' +
       '<span class="qdots" aria-hidden="true"><i></i><i></i><i></i></span></section>';
   }
@@ -729,7 +730,7 @@ function renderCareerClassic() {
     var r = questScore(), deck = questDeck();
     if (!r.ranked.length) {
       return '<section class="quest quest-result" aria-labelledby="qh"><div class="q-empty">' + mascot('empty', 120, { deco: true }) +
-        '<h2 id="qh" tabindex="-1">ยังไม่พบสาขาที่ผูกกับการ์ดที่เลือก</h2><p>ข้อมูลการจับคู่อาจยังไม่ครบ ลองเล่นอีกครั้ง ดูหลักสูตรทั้งหมด หรือสอบถามน้องนิคได้เลย</p>' +
+        '<h2 id="qh" tabindex="-1">ยังไม่พบสาขาที่ผูกกับการ์ดที่เลือก</h2><p>ข้อมูลการจับคู่อาจยังไม่ครบ ลองเล่นอีกครั้ง ดูหลักสูตรทั้งหมด หรือสอบถามน้องนิกได้เลย</p>' +
         '<div class="btn-row" style="justify-content:center">' +
         '<button type="button" class="btn btn-accent" data-action="quest-replay">' + icon('back', 'sm') + 'เล่นใหม่</button>' +
         navBtn('programs', 'ดูหลักสูตรทั้งหมด', 'btn-ghost', 'programs') + '</div></div></section>';
@@ -755,7 +756,7 @@ function renderCareerClassic() {
       '<div class="q-conf is-' + conf.k + '">' + icon(conf.k === 'low' ? 'warning' : 'success', 'sm') + '<span>' + esc(conf.t) + '</span></div>' + warn +
       '<div class="btn-row">' +
       '<button type="button" class="btn btn-primary" data-action="program" data-id="' + esc(p.id) + '">' + icon('programs', 'sm') + 'ดูหลักสูตร</button>' +
-      '<button type="button" class="btn btn-accent" data-action="ask-about" data-text="' + esc(ask) + '">' + icon('chat', 'sm') + 'ถามน้องนิคเรื่องสาขานี้</button>' +
+      '<button type="button" class="btn btn-accent" data-action="ask-about" data-text="' + esc(ask) + '">' + icon('chat', 'sm') + 'ถามน้องนิกเรื่องสาขานี้</button>' +
       '<button type="button" class="btn btn-ghost" data-action="quest-replay">' + icon('back', 'sm') + 'เล่นใหม่</button></div></div></div></article>';
     var rest = r.ranked.slice(1, 1 + QUEST_ALTS), alts = '';
     if (rest.length) {
@@ -817,7 +818,7 @@ function renderCareerClassic() {
     state.quest = freshQuest('quest', 'pick', level);
     questShow(true);
   }
-  /* อัปเดตการ์ด/มิเตอร์/คำพูดน้องนิคทันทีที่แตะ โดยไม่วาดหน้าใหม่ (ลื่นบน iPad) */
+  /* อัปเดตการ์ด/มิเตอร์/คำพูดน้องนิกทันทีที่แตะ โดยไม่วาดหน้าใหม่ (ลื่นบน iPad) */
   function questPaint(q, cur, cheer) {
     var grid = $('#qgrid'), need = qNeed(q);
     if (grid) {
@@ -1009,4 +1010,4 @@ $('#mute').onclick = () => {
 nick.onclick = () => { if (!busy) say(speaking ? 'ว่าไงครับ' : 'สวัสดีครับ มีอะไรให้ช่วยไหมครับ', { emo: 'happy' }); };
 
 /* เริ่มต้น: ทักทาย */
-setTimeout(() => say('สวัสดีครับ ผมน้องนิค ผู้ช่วยของวิทยาลัยการอาชีพนครศรีธรรมราช กดปุ่มทางซ้าย หรือคุยกับผมได้เลยครับ', { emo: 'happy' }), 700);
+setTimeout(() => say('สวัสดีครับ ผมน้องนิก ผู้ช่วยของวิทยาลัยการอาชีพนครศรีธรรมราช กดปุ่มทางซ้าย หรือคุยกับผมได้เลยครับ', { emo: 'happy' }), 700);
