@@ -6,7 +6,7 @@
 <title>น้องนิก — NICC Robot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=6">
 
 </head>
 <body>
@@ -22,14 +22,14 @@
 <div class="app">
   <nav class="menu" aria-label="เมนู">
     <button class="talk" id="talk" type="button"><span class="ic"><svg class="ico"><use href="#i-mic"/></svg></span><span>คุยกับน้อง</span></button>
-    <button type="button" data-p="programs" style="--i:1"><span class="ic"><svg class="ico"><use href="#i-programs"/></svg></span>หลักสูตร</button>
-    <button type="button" data-p="admission" style="--i:2"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>สมัครเรียน</button>
-    <button type="button" data-p="career" style="--i:3"><span class="ic"><svg class="ico"><use href="#i-opportunities"/></svg></span>แนะแนว</button>
-    <button type="button" data-p="news" style="--i:4"><span class="ic"><svg class="ico"><use href="#i-news"/></svg></span>ข่าวสาร</button>
-    <button type="button" data-p="parent" style="--i:5"><span class="ic"><svg class="ico"><use href="#i-parent"/></svg></span>ผู้ปกครอง</button>
-    <button type="button" data-p="contact" style="--i:6"><span class="ic"><svg class="ico"><use href="#i-contact"/></svg></span>ติดต่อ</button>
-    <button type="button" id="goBtn" style="--i:7"><span class="ic"><svg class="ico"><use href="#i-map"/></svg></span>พาไป</button>
-    <button type="button" id="typeBtn" style="--i:8"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span>พิมพ์</button>
+    <button type="button" data-p="programs" style="--i:1;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-programs"/></svg></span>หลักสูตร</button>
+    <button type="button" data-p="admission" style="--i:2;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>สมัครเรียน</button>
+    <button type="button" data-p="career" style="--i:3;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-opportunities"/></svg></span>แนะแนว</button>
+    <button type="button" data-p="news" style="--i:4;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-news"/></svg></span>ข่าวสาร</button>
+    <button type="button" data-p="parent" style="--i:5;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-parent"/></svg></span>ผู้ปกครอง</button>
+    <button type="button" data-p="contact" style="--i:6;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-contact"/></svg></span>ติดต่อ</button>
+    <button type="button" id="goBtn" style="--i:7;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-map"/></svg></span>พาไป</button>
+    <button type="button" id="typeBtn" style="--i:8;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span>พิมพ์</button>
   </nav>
   <main class="stage" id="stage">
     <div class="top"><span class="clock" id="clock"></span><i class="sep"></i><button type="button" id="mute" aria-label="เปิดปิดเสียง"><svg class="ico"><use href="#i-volume"/></svg></button></div>
@@ -57,14 +57,14 @@
 <div class="rooms" id="rooms" hidden><div>
   <h2>ให้น้องพาไปที่ไหนดี</h2>
   <div class="row">
-    <button type="button" data-room="registrar" data-name="ห้องทะเบียน"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>ทะเบียน</button>
-    <button type="button" data-room="finance" data-name="ห้องการเงิน"><span class="ic"><svg class="ico"><use href="#i-certificate"/></svg></span>การเงิน</button>
-    <button type="button" data-room="activity" data-name="ห้องกิจกรรม"><span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span>กิจกรรม</button>
+    <button type="button" data-room="registrar" data-name="ห้องทะเบียน" style="--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>ทะเบียน</button>
+    <button type="button" data-room="finance" data-name="ห้องการเงิน" style="--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-certificate"/></svg></span>การเงิน</button>
+    <button type="button" data-room="activity" data-name="ห้องกิจกรรม" style="--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span>กิจกรรม</button>
   </div>
   <button class="close" type="button" id="roomsX">ยกเลิก</button>
 </div></div>
 
-<script src="scripts.js"></script>
+<script src="scripts.js?v=6"></script>
 <script>setTimeout(function(){var b=document.getElementById("boot");if(b)b.textContent="ไม่พบหรือโหลด scripts.js ไม่สำเร็จ — ตรวจชื่อไฟล์ scripts.js ใน GitHub";},5000);</script>
 </body>
 </html>
