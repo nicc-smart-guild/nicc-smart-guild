@@ -368,8 +368,24 @@ body.talking .bn{box-shadow:0 1.2vh 3.8vh rgba(67,53,203,.24),0 0 0 .6vh rgba(67
 .qroot .t-gold{--tc:#2B209E;--tc2:#7B72E6;--tbg:#E9E7FB}.qroot .t-mint{--tc:#0369A1;--tc2:#38BDF8;--tbg:#DDF1FB}
 .qroot .t-rose{--tc:#4335CB;--tc2:#8B80F5;--tbg:#ECEAFD}.qroot .t-violet{--tc:#334155;--tc2:#94A3B8;--tbg:#E8EDF3}
 body.pan .hero,body.pan .herocard{visibility:hidden}
-.ver::after{content:' · css v7'}
+.ver::after{content:' · css v8'}
 
+/* ===== v8: น้องนิก 3 มิติ (ไวนิลเงานุ่ม) + การเคลื่อนไหวนุ่มนวล ===== */
+.nickwrap{perspective:1100px}
+.nk3d{position:relative;height:calc(100% - 3.6vh);max-height:68vh;margin-bottom:3.6vh;display:flex;justify-content:center;align-items:flex-end;transform-style:preserve-3d;will-change:transform}
+#nick{height:100%;max-height:none;margin:0;filter:drop-shadow(0 2.6vh 2.4vh rgba(43,32,158,.22)) drop-shadow(0 .4vh .8vh rgba(43,32,158,.12))}
+.n3-body,.n3-head,.n3-armL,.n3-armR{transform-box:view-box}
+.n3-body{transform-origin:100px 214px;animation:n3breath 4s ease-in-out infinite}
+.n3-head{transform-origin:100px 148px;animation:n3head 6s ease-in-out infinite}
+.n3-armR{transform-origin:154px 172px;animation:n3wave 2.6s ease-in-out infinite}
+.n3-armL{transform-origin:46px 172px;animation:n3armL 5s ease-in-out infinite}
+@keyframes n3breath{50%{transform:scaleY(1.012)}}
+@keyframes n3head{0%,100%{transform:rotate(0)}30%{transform:rotate(1.7deg) translateY(-.6px)}65%{transform:rotate(-1.5deg)}}
+@keyframes n3wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes n3armL{50%{transform:rotate(2.5deg)}}
+body.talking .n3-head{animation:n3talk .55s ease-in-out infinite}
+@keyframes n3talk{50%{transform:translateY(-1.8px) rotate(.9deg)}}
+#nick[data-f=sleep] .n3-armR,#nick[data-f=sleep] .n3-head{animation:none}
 /* ===== โทนทางเลือก: AI Application (ม่วง · น้ำเงิน · เข้ม) — เปิดด้วย ?theme=ai , ปิดด้วย ?theme=blue ===== */
 body.theme-ai{--royal:#6D28D9;--sky:#3B82F6;--navy:#312E81;--navy9:#1E1B4B;--ink:#1E1B4B;--mut:#6B6B99;--tint:#EEE9FF;--tint2:#F6F3FF;--line:#DDD6FE;--bd:#D4C8FF;--bg:#F6F4FC;--hc:109,40,217}
 body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(49,46,129,.055) 1px,transparent 1px)}
