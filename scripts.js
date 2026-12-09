@@ -5,7 +5,7 @@
   if (getComputedStyle(document.documentElement).getPropertyValue('--navy')) b.remove();
   else b.textContent = 'ไม่พบไฟล์ styles.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
 })();
-console.log('NICC Robot UI v6');
+console.log('NICC Robot UI v7');
 /* ===== ตั้งค่า ===== */
 const GAS = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';                       // Google Apps Script Web App (askAI / getBootstrap)
 const ROBOT_API = 'http://192.168.1.45';     // ที่อยู่ตัวควบคุมหุ่น — เปลี่ยนให้ตรงของจริง
@@ -19,7 +19,7 @@ const $ = s => document.querySelector(s);
   document.body.classList.toggle('theme-ai', t === 'ai');
 })();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nick = $('#nick'), bn = $('#bn'), bnw = $('#bnw'), bu = $('#bu'), buT = $('#buT'), mouth = $('#nk-m'), talkBtn = $('#talk');
+const whoT = $('#whoT'), nick = $('#nick'), bn = $('#bn'), bnw = $('#bnw'), bu = $('#bu'), buT = $('#buT'), mouth = $('#nk-m'), talkBtn = $('#talk');
 let sid = 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 let hist = [], muted = false, speaking = false, busy = false, listening = false, asleep = false, rec = null, typer = null, spT = null, lastAct = Date.now(), cur = 0;
 
@@ -45,7 +45,7 @@ setInterval(() => {
 /* ----- แสดงข้อความ + พูด ----- */
 function stopSay() {
   try { speechSynthesis.cancel(); } catch (e) {}
-  clearInterval(typer); clearTimeout(spT); speaking = false; document.body.classList.remove('talking');
+  clearInterval(typer); clearTimeout(spT); speaking = false; document.body.classList.remove('talking'); whoT.textContent = 'น้องนิก';
 }
 function say(text, o) {
   o = o || {}; stopSay(); touch(); closePanel();
@@ -54,7 +54,7 @@ function say(text, o) {
   bnw.classList.remove('pop'); void bnw.offsetWidth; bnw.classList.add('pop'); bn.classList.toggle('ctr', show.length < 70);   // เด้งขึ้นเบาๆ ทุกครั้งที่ข้อความเปลี่ยน
   const clean = show.replace(/[•*_`#>]/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/\s+/g, ' ').trim();
   const dur = Math.max(1600, clean.length * 80), t0 = performance.now();
-  speaking = true; document.body.classList.add('talking'); setFace(o.face || 'joy'); if (o.emo) emo(o.emo);
+  speaking = true; document.body.classList.add('talking'); whoT.textContent = 'น้องนิก · กำลังพูด'; setFace(o.face || 'joy'); if (o.emo) emo(o.emo);
   typer = setInterval(() => {
     const k = Math.min(show.length, Math.ceil(show.length * (performance.now() - t0) / (dur * .85)));
     bn.textContent = show.slice(0, k); bn.scrollTop = bn.scrollHeight; if (k >= show.length) clearInterval(typer);
@@ -74,7 +74,7 @@ const showUser = (t, interim) => { bu.hidden = false; buT.textContent = t; bu.cl
 async function ask(q) {
   q = (q || '').trim(); if (!q || busy) return;
   touch(); stopSay(); closePanel(); busy = true; showUser(q);
-  bnw.hidden = false; bnw.classList.add('dots'); bn.textContent = ''; setFace('think');
+  bnw.hidden = false; bnw.classList.add('dots'); bn.textContent = ''; setFace('think'); whoT.textContent = 'น้องนิก · กำลังคิด';
   let ans, ok = false;
   try {
     const res = await post('askAI', [q, sid, hist]); ok = !!(res && res.ok && res.answer);
