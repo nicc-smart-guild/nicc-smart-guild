@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>น้องนิก — NICC Robot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#2B209E;--navy9:#1B1470;--royal:#1445E5;--sky:#5B9BF3;--cyan:#5B9BF3;--violet:#4335CB;--warm:#FFC629;--ink:#16154A;--mut:#5C6396;--line:#CFE0F8;--bg:#DCEDFA;--hc:20,69,229;--tint:#E6EFFE;--tint2:#F1F6FE;--bd:#B9D2F6;--accent:#4335CB;--sh1:0 .9vh 2.2vh rgba(43,32,158,.10),0 .2vh .6vh rgba(43,32,158,.07);--sh2:0 2.2vh 5.4vh rgba(43,32,158,.16),0 .4vh 1.2vh rgba(43,32,158,.08)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;color:var(--ink);background:var(--bg);
-  font-family:"Kanit","Prompt","Noto Sans Thai",system-ui,sans-serif;line-height:1.5}
+  font-family:"Prompt","Kanit","Noto Sans Thai",system-ui,sans-serif;line-height:1.5}
 body.listening{--hc:14,165,233}
 .ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ico .ac{stroke:rgba(255,255,255,.78)}
@@ -136,9 +136,9 @@ details{background:var(--tint2);border-radius:3vh;padding:2vh 2.6vh;margin-botto
 /* ===== เกมการ์ดแนะแนว (สไตล์เดิมจากเว็บ NICC ครอบด้วย .qroot) ===== */
 .qroot{
   
-  --navy: var(--navy);
+  
   --navy-900: var(--navy9);
-  --royal: var(--royal);
+  
   --royal-100: #E6EEFF;
   --sky: #3EB7F7;
   --sky-100: #E3F3FE;
@@ -377,7 +377,7 @@ body.talking .bn{box-shadow:0 1.2vh 3.8vh rgba(67,53,203,.24),0 0 0 .6vh rgba(67
 .qroot .t-gold{--tc:#2B209E;--tc2:#7B72E6;--tbg:#E9E7FB}.qroot .t-mint{--tc:#0369A1;--tc2:#38BDF8;--tbg:#DDF1FB}
 .qroot .t-rose{--tc:#4335CB;--tc2:#8B80F5;--tbg:#ECEAFD}.qroot .t-violet{--tc:#334155;--tc2:#94A3B8;--tbg:#E8EDF3}
 body.pan .hero,body.pan .herocard{visibility:hidden}
-.ver::after{content:' · css v9'}
+.ver::after{content:' · css v10'}
 
 /* ===== v8: น้องนิก 3 มิติ (ไวนิลเงานุ่ม) + การเคลื่อนไหวนุ่มนวล ===== */
 .nickwrap{perspective:1100px}
@@ -405,6 +405,12 @@ body.talking .n3-head{animation:n3talk .55s ease-in-out infinite}
 #nick{filter:drop-shadow(0 2.8vh 2.4vh rgba(43,79,208,.24)) drop-shadow(0 .4vh .8vh rgba(43,32,158,.12))}
 .disc{background:radial-gradient(circle at 42% 30%,#EAF2FF,#D2E1FA 72%)}
 .n3-armR{transform-origin:142px 169px}
+/* ===== v10: ฟอนต์ Prompt, แก้สีปุ่มในเกมการ์ด, เมนู 7 ปุ่ม ===== */
+html,body,.qroot,.qroot *{font-family:"Prompt","Kanit","Noto Sans Thai",system-ui,sans-serif}
+.qroot .btn-accent{background:linear-gradient(120deg,#4335CB,#1445E5);color:#fff}
+.qroot .btn-primary{background:#1445E5;color:#fff}
+.menu .wide{grid-column:1/3;grid-auto-flow:column;justify-content:center;gap:2vh;height:9.6vh}
+.menu .wide .ic{width:5.6vh;height:5.6vh;padding:1.2vh}
 /* ===== โทนทางเลือก: AI Application (ม่วง · น้ำเงิน · เข้ม) — เปิดด้วย ?theme=ai , ปิดด้วย ?theme=blue ===== */
 body.theme-ai{--royal:#6D28D9;--sky:#3B82F6;--navy:#312E81;--navy9:#1E1B4B;--ink:#1E1B4B;--mut:#6B6B99;--tint:#EEE9FF;--tint2:#F6F3FF;--line:#DDD6FE;--bd:#D4C8FF;--bg:#F6F4FC;--hc:109,40,217}
 body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(49,46,129,.055) 1px,transparent 1px)}
@@ -437,8 +443,8 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
 <filter id="n3B1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
 <filter id="n3B3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
 <filter id="mgGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path class="ac" d="M12 18v3M9 21h6"/></symbol><symbol id="i-programs" viewBox="0 0 24 24"><path d="M3 9 12 4.5 21 9l-9 4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/><path class="ac" d="M21 9v5.5"/></symbol><symbol id="i-admission" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="ac" d="M8.5 13h7M8.5 16.5h4.5"/></symbol><symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/><path d="M10 20.5h4"/><path class="ac" d="M12 7.5v3.5"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M7.5 15l1 4.5h2.2"/><path class="ac" d="M18.5 9.5a4 4 0 0 1 0 5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="ac" cx="12" cy="10" r="2.4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V16.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path class="ac" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="m16 9.5 5 5M21 9.5l-5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path class="ac" d="m18 6-12 12"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path class="ac" d="m21 3-6.5 18-4-7.5L3 9.5z"/></symbol><symbol id="i-certificate" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 8.5h9M7.5 11.5h5"/><path class="ac" d="M15.5 16 14.5 21l2-1.2 2 1.2-1-5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="ac" d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.6"/></symbol><symbol id="i-parent" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5"/><circle class="ac" cx="17" cy="9.5" r="2.2"/><path class="ac" d="M16 14.3c2.6-.2 4.4 1.3 4.9 4.2"/></symbol><symbol id="i-contact" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.5 4-2 1.3a10 10 0 0 0 5.4 5.4l1.3-2 4 1.5v2.7a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/><path class="ac" d="M14.5 4.5a5 5 0 0 1 5 5"/></symbol></svg>
-<div class="ver">UI v9 · 9 ธ.ค. 2569</div>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path class="ac" d="M12 18v3M9 21h6"/></symbol><symbol id="i-programs" viewBox="0 0 24 24"><path d="M3 9 12 4.5 21 9l-9 4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/><path class="ac" d="M21 9v5.5"/></symbol><symbol id="i-admission" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="ac" d="M8.5 13h7M8.5 16.5h4.5"/></symbol><symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/><path d="M10 20.5h4"/><path class="ac" d="M12 7.5v3.5"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M7.5 15l1 4.5h2.2"/><path class="ac" d="M18.5 9.5a4 4 0 0 1 0 5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="ac" cx="12" cy="10" r="2.4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V16.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path class="ac" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="m16 9.5 5 5M21 9.5l-5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path class="ac" d="m18 6-12 12"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path class="ac" d="m21 3-6.5 18-4-7.5L3 9.5z"/></symbol><symbol id="i-certificate" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 8.5h9M7.5 11.5h5"/><path class="ac" d="M15.5 16 14.5 21l2-1.2 2 1.2-1-5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="ac" d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.6"/></symbol><symbol id="i-contact" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.5 4-2 1.3a10 10 0 0 0 5.4 5.4l1.3-2 4 1.5v2.7a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/><path class="ac" d="M14.5 4.5a5 5 0 0 1 5 5"/></symbol></svg>
+<div class="ver">UI v10 · 10 ธ.ค. 2569</div>
 <div class="bg"></div>
 <div class="app">
   <nav class="menu" aria-label="เมนู">
@@ -447,10 +453,9 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
     <button type="button" data-p="admission" style="--i:2;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>สมัครเรียน</button>
     <button type="button" data-p="career" style="--i:3;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-opportunities"/></svg></span>แนะแนว</button>
     <button type="button" data-p="news" style="--i:4;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-news"/></svg></span>ข่าวสาร</button>
-    <button type="button" data-p="parent" style="--i:5;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-parent"/></svg></span>ผู้ปกครอง</button>
-    <button type="button" data-p="contact" style="--i:6;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-contact"/></svg></span>ติดต่อ</button>
+        <button type="button" data-p="contact" style="--i:6;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-contact"/></svg></span>ติดต่อ</button>
     <button type="button" id="goBtn" style="--i:7;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-map"/></svg></span>พาไป</button>
-    <button type="button" id="typeBtn" style="--i:8;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span>พิมพ์</button>
+    <button type="button" class="wide" id="typeBtn" style="--i:8;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span>พิมพ์</button>
   </nav>
   <main class="stage" id="stage">
     <div class="top"><span class="clock" id="clock"></span><i class="sep"></i><button type="button" id="mute" aria-label="เปิดปิดเสียง"><svg class="ico"><use href="#i-volume"/></svg></button></div>
@@ -475,7 +480,7 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
 <ellipse cx="100" cy="151" rx="19" ry="6" fill="#1B2A7E"/>
 <circle cx="100" cy="168" r="14.5" fill="url(#n3Blue)"/><circle cx="100" cy="168" r="14.8" fill="none" stroke="url(#n3Gold)" stroke-width="2.4" stroke-dasharray="3.7 3"/>
 <circle cx="100" cy="168" r="11.5" fill="#14217F" opacity=".55"/>
-<text x="100" y="171" text-anchor="middle" font-family="Kanit, Noto Sans Thai, sans-serif" font-weight="800" font-size="8.4" fill="#FFFFFF">NICC</text>
+<text x="100" y="171" text-anchor="middle" font-family="Prompt, Kanit, Noto Sans Thai, sans-serif" font-weight="800" font-size="8.4" fill="#FFFFFF">NICC</text>
 <path d="M88 160Q100 154 112 160" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
 </g>
 <g class="n3-armL">
@@ -545,7 +550,7 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
   if (getComputedStyle(document.documentElement).getPropertyValue('--navy')) b.remove();
   else b.textContent = 'ไม่พบไฟล์ styles.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
 })();
-console.log('NICC Robot UI v9');
+console.log('NICC Robot UI v10');
 /* ===== ตั้งค่า ===== */
 const GAS = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';                       // Google Apps Script Web App (askAI / getBootstrap)
 const ROBOT_API = 'http://192.168.1.45';     // ที่อยู่ตัวควบคุมหุ่น — เปลี่ยนให้ตรงของจริง
@@ -965,7 +970,7 @@ function renderCareerClassic() {
   var QUEST_TIPS = [
     'ผลนี้มาจากความสนใจที่คุณเลือก ยังไม่ได้วัดความสามารถหรือผลการเรียน',
     'ลองเข้าชมโรงฝึกงานหรือกิจกรรมเปิดบ้านของสาขาที่ได้ เพื่อดูของจริงก่อนตัดสินใจ',
-    'คุยกับครูแนะแนว ผู้ปกครอง หรือรุ่นพี่ที่เรียนสาขานั้น แล้วเทียบกับผลที่ได้'
+    'คุยกับครูแนะแนวหรือรุ่นพี่ที่เรียนสาขานั้น แล้วเทียบกับผลที่ได้'
   ];
 
   function freshQuest(mode, step, level) {
@@ -1436,7 +1441,7 @@ function questAct(el) {
   else if (a === 'ask-about') ask(el.getAttribute('data-text') || '');
 }
 
-/* ===== แผงเนื้อหาจริงจาก Google Sheets (หลักสูตร / สมัครเรียน / แนะแนว / ข่าว / ผู้ปกครอง / ติดต่อ) ===== */
+/* ===== แผงเนื้อหาจริงจาก Google Sheets (หลักสูตร / สมัครเรียน / แนะแนว / ข่าว / ติดต่อ) ===== */
 let DATA = null, dataP = null, pKind = '';
 function loadData() {
   if (!dataP) dataP = post('getBootstrap', []).then(r => { if (!r || !r.ok) throw 0; DATA = r.data || {}; return DATA; }).catch(e => { dataP = null; throw e; });
@@ -1445,7 +1450,7 @@ function loadData() {
 loadData().catch(() => {});
 const fmtD = x => { const d = new Date(x); return isNaN(d) ? esc(x || '') : d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }); };
 const split = s => String(s || '').split(/[,\n;、]+/).map(x => x.trim()).filter(Boolean);
-const TITLES = { programs: 'หลักสูตร', admission: 'สมัครเรียน', career: 'แนะแนวอาชีพ', news: 'ข่าวสาร', parent: 'สำหรับผู้ปกครอง', contact: 'ติดต่อเรา' };
+const TITLES = { programs: 'หลักสูตร', admission: 'สมัครเรียน', career: 'แนะแนวอาชีพ', news: 'ข่าวสาร', contact: 'ติดต่อเรา' };
 const askBtn = (q, label) => '<button class="btn" data-ask="' + esc(q) + '">' + esc(label || 'ให้น้องช่วยอธิบาย') + '</button>';
 const P = $('#panel'), PB = $('#pB');
 
@@ -1484,11 +1489,6 @@ const V = {
       PB.innerHTML = '<div class="det"><button class="btn sec" data-back="1" style="margin:0 0 2vh">← กลับ</button>' + img(n.image_url, 1) + '<div class="row"><span class="chip lv">' + esc(n.category) + '</span> <span class="lbl">' + fmtD(n.published_at) + '</span></div><h3>' + esc(n.title) + '</h3>' + esc(n.body || n.summary) + '</div>'; return;
     }
     PB.innerHTML = ns.length ? '<div class="grid3">' + ns.slice(0, 12).map(n => '<button class="card ncard" data-news="' + esc(n.id) + '">' + img(n.image_url) + '<div class="row"><span class="chip lv">' + esc(n.category) + '</span><span class="lbl">' + fmtD(n.published_at) + '</span></div><b>' + esc(n.title) + '</b><small>' + esc(n.summary) + '</small></button>').join('') + '</div>' : '<div class="empty">ยังไม่มีข่าวสารใหม่ครับ</div>';
-  },
-  parent() {
-    const ps = DATA.parentInfo || [], fq = DATA.faqs || [];
-    PB.innerHTML = (ps.length ? ps.map(p => '<details><summary>' + esc(p.title) + '</summary><p>' + esc(p.content) + '</p></details>').join('') : '') +
-      (fq.length ? '<div class="det"><h3>คำถามที่พบบ่อย</h3></div>' + fq.slice(0, 12).map(f => '<details><summary>' + esc(f.question) + '</summary><p>' + esc(f.answer) + '</p></details>').join('') : '') || '<div class="empty">ยังไม่มีข้อมูลครับ</div>';
   },
   contact() {
     const s = DATA.settings || {}, cs = DATA.contacts || [];
