@@ -5,93 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>น้องนิก — NICC Robot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#2B209E;--navy9:#1B1470;--royal:#1445E5;--sky:#5B9BF3;--cyan:#5B9BF3;--violet:#4335CB;--warm:#FFC629;--ink:#16154A;--mut:#5C6396;--line:#CFE0F8;--bg:#DCEDFA;--hc:20,69,229;--tint:#E6EFFE;--tint2:#F1F6FE;--bd:#B9D2F6;--accent:#4335CB;--sh1:0 .9vh 2.2vh rgba(43,32,158,.10),0 .2vh .6vh rgba(43,32,158,.07);--sh2:0 2.2vh 5.4vh rgba(43,32,158,.16),0 .4vh 1.2vh rgba(43,32,158,.08)}
+:root{--violet:#7C3AED;--pink:#FF4FA3;--sky:#22A7F0;--mint:#19C37D;--sun:#FFB800;--coral:#FF6B4A;
+--royal:#7C3AED;--navy:#3B1D8F;--navy9:#1F1147;--ink:#1F1147;--mut:#6B5E94;--line:#E7DFFB;--bg:#FAF8FE;--tint:#F1EBFF;--tint2:#F8F5FF;--bd:#D9C9FF;
+--warm:#FFC629;--cyan:#22A7F0;--accent:#7C3AED;--hc:124,58,237;
+--sh1:0 .9vh 2.2vh rgba(76,29,149,.12),0 .2vh .6vh rgba(76,29,149,.08);--sh2:0 2.2vh 5.4vh rgba(76,29,149,.18),0 .4vh 1.2vh rgba(76,29,149,.08)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;color:var(--ink);background:var(--bg);
-  font-family:"Prompt","Kanit","Noto Sans Thai",system-ui,sans-serif;line-height:1.5}
-body.listening{--hc:14,165,233}
+  font-family:"IBM Plex Sans Thai","Noto Sans Thai","Prompt",system-ui,sans-serif;line-height:1.5}
+body.listening{--hc:255,79,163}
 .ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ico .ac{stroke:rgba(255,255,255,.78)}
-/* ---------- ฉากหลัง: โทนสว่างสะอาด + กริดบาง ---------- */
-.bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(90vh 70vh at 62% 52%,#FFFFFF 0%,rgba(255,255,255,0) 70%),var(--bg)}
-.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(30,58,138,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(30,58,138,.055) 1px,transparent 1px);background-size:4.4vh 4.4vh;
-  -webkit-mask-image:radial-gradient(75vh 62vh at 62% 50%,#000 20%,transparent 78%);mask-image:radial-gradient(75vh 62vh at 62% 50%,#000 20%,transparent 78%)}
-.bg::after{content:"";position:absolute;left:-14vh;bottom:-22vh;width:62vh;height:62vh;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.14),transparent 70%)}
-.app{position:fixed;inset:0;display:grid;grid-template-columns:31vw 1fr}
-/* ---------- เมนูซ้าย (แผงเดียว จัดกลุ่มเป็นระเบียบ) ---------- */
-.menu{align-self:center;margin:2.6vh 0 2.6vh 1.8vw;padding:1.7vh;display:grid;grid-template-columns:1fr 1fr;gap:1.5vh;
-  background:rgba(255,255,255,.78);border:1.5px solid rgba(255,255,255,.95);border-radius:4.4vh;box-shadow:var(--sh2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.menu button{border:0;font:inherit;font-weight:600;font-size:2.35vh;color:var(--ink);cursor:pointer;border-radius:3.2vh;background:#fff;height:12.4vh;
-  display:grid;place-items:center;align-content:center;gap:.8vh;box-shadow:var(--sh1);transition:transform .15s,box-shadow .15s;animation:rise .55s both}
-.menu button:nth-child(n+2){animation-delay:calc(.05s*var(--i,1))}
-@keyframes rise{from{opacity:0;transform:translateX(-3vh)}}
-.menu button:active,.menu button.act{transform:scale(.95);box-shadow:0 0 0 .45vh var(--royal),var(--sh1)}
-.menu .ic{display:block;width:6.4vh;height:6.4vh;padding:1.45vh;border-radius:2.1vh;color:#fff;background:linear-gradient(145deg,var(--sky,#0EA5E9),var(--royal,#1D4ED8));box-shadow:0 .7vh 1.6vh rgba(var(--hc),.28),inset 0 .2vh 0 rgba(255,255,255,.35)}
-.menu .talk{grid-column:1/3;grid-auto-flow:column;gap:2vh;height:14vh;border-radius:7vh;color:#fff;font-size:3.9vh;font-weight:600;
-  background:linear-gradient(120deg,var(--navy),var(--royal) 55%,var(--sky));box-shadow:0 1.4vh 3.4vh rgba(29,78,216,.38),inset 0 .25vh 0 rgba(255,255,255,.3)}
-.menu .talk .ic{width:9.2vh;height:9.2vh;padding:2.1vh;border-radius:50%;background:#fff;color:var(--royal);box-shadow:0 .6vh 1.6vh rgba(0,0,0,.2)}
-.menu .talk .ico .ac{stroke:var(--sky)}
-.menu .talk.on{background:linear-gradient(120deg,var(--navy9),var(--royal));animation:ring 1.2s infinite}.menu .talk.on .ic{color:var(--navy)}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(14,165,233,.6)}100%{box-shadow:0 0 0 3.2vh rgba(14,165,233,0)}}
-/* ---------- เวที: น้องนิกกึ่งกลาง ข้อความอยู่ด้านบน ---------- */
-.stage{position:relative;transition:filter .6s}
-body.dim .stage{filter:brightness(.82) saturate(.85)}
-.top{position:absolute;top:2.4vh;right:2vw;z-index:9;display:flex;align-items:center;gap:1.3vh;padding:.7vh .8vh .7vh 2.4vh;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1.5px solid #E1ECFF;border-radius:6vh;box-shadow:var(--sh1)}
+.ico .ac{stroke:rgba(255,255,255,.8)}
+/* ---------- ฉากหลังสีสดใส + คอนเฟตติ ---------- */
+.bg{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(60vh 50vh at 6% 10%,rgba(255,79,163,.24),transparent 70%),radial-gradient(55vh 46vh at 94% 8%,rgba(34,167,240,.26),transparent 70%),
+  radial-gradient(60vh 50vh at 8% 96%,rgba(25,195,125,.22),transparent 70%),radial-gradient(62vh 50vh at 94% 94%,rgba(124,58,237,.26),transparent 70%),
+  radial-gradient(70vh 60vh at 50% 44%,#fff 0%,rgba(255,255,255,0) 72%),var(--bg)}
+.bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(124,58,237,.18) 1.2px,transparent 1.7px);background-size:3.8vh 3.8vh;
+  -webkit-mask-image:radial-gradient(72vh 60vh at 50% 46%,#000 15%,transparent 78%);mask-image:radial-gradient(72vh 60vh at 50% 46%,#000 15%,transparent 78%)}
+.cf{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:var(--c);opacity:.75;border-radius:var(--br,50%);animation:cf 7s ease-in-out infinite;animation-delay:var(--d)}
+.cf.sq{border-radius:22%;transform:rotate(18deg)}.cf.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes cf{0%,100%{translate:0 0;rotate:0deg}50%{translate:1.2vh -2.6vh;rotate:25deg}}
+.brandpill{position:absolute;top:2.4vh;left:2.4vw;z-index:9;display:flex;align-items:center;gap:1.2vh;padding:.7vh 2.4vh .7vh .7vh;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border:1.5px solid #fff;border-radius:6vh;box-shadow:var(--sh1);font-weight:700;color:var(--navy);font-size:2.4vh}
+.brandpill .bdot{display:grid;place-items:center;width:5.4vh;height:5.4vh;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;font-weight:700;font-size:2.6vh;box-shadow:0 .6vh 1.4vh rgba(124,58,237,.4)}
+.top{position:absolute;top:2.4vh;right:2.4vw;z-index:9;display:flex;align-items:center;gap:1.3vh;padding:.7vh .8vh .7vh 2.4vh;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1.5px solid #fff;border-radius:6vh;box-shadow:var(--sh1)}
 .clock{font-size:3vh;font-weight:600;color:var(--navy);letter-spacing:.1vh}
 .top .sep{width:.2vh;height:3.4vh;background:var(--line)}
-.top button{width:6.2vh;height:6.2vh;border-radius:50%;border:0;background:var(--tint);color:var(--royal);padding:1.5vh;cursor:pointer}
-.rings{position:absolute;left:50%;top:56%;width:92vh;height:92vh;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(29,78,216,.14);pointer-events:none}
-.rings::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(14,165,233,.2)}
-.rings::after{content:"";position:absolute;inset:-7%;border-radius:50%;border:1px dashed rgba(29,78,216,.14);animation:spin 90s linear infinite}
+.top button{width:6.2vh;height:6.2vh;border-radius:50%;border:0;background:var(--tint);color:var(--violet);padding:1.5vh;cursor:pointer}
+/* ---------- เวที: น้องนิกกลางจอ ข้อความอยู่ด้านบน ---------- */
+.stage{position:fixed;inset:0;transition:filter .6s}
+body.dim .stage{filter:brightness(.85) saturate(.85)}
+.hero{position:absolute;inset:9.5vh 4vw 17.4vh;display:flex;flex-direction:column;align-items:center}
+.nickwrap{position:relative;flex:1 1 0;min-height:24vh;width:100%;display:flex;justify-content:center;align-items:flex-end;margin-top:-.8vh;perspective:1100px}
+.disc{position:absolute;left:50%;bottom:.6vh;height:92%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 42% 30%,#fff,#F3ECFF 72%);box-shadow:0 3vh 8vh rgba(124,58,237,.2)}
+.disc::before{content:"";position:absolute;inset:-1.3vh;border-radius:50%;background:conic-gradient(from 0deg,#FF4FA3,#FFB800,#19C37D,#22A7F0,#7C3AED,#FF4FA3);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.1vh),#000 calc(100% - 1vh));mask:radial-gradient(farthest-side,transparent calc(100% - 1.1vh),#000 calc(100% - 1vh));animation:spin 16s linear infinite}
+body.talking .disc::after,body.listening .disc::after{content:"";position:absolute;inset:0;border-radius:50%;border:.4vh solid rgba(var(--hc),.45);animation:hp 1.1s ease-out infinite}
+@keyframes hp{0%{transform:scale(1);opacity:1}100%{transform:scale(1.14);opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sp{position:absolute;border-radius:50%;animation:float 5s ease-in-out infinite}
-.s1{width:2vh;height:2vh;left:12%;top:34%;background:rgba(29,78,216,.35)}.s2{width:1.5vh;height:1.5vh;right:15%;bottom:36%;background:rgba(14,165,233,.5);animation-delay:-2s}.s3{width:1.8vh;height:1.8vh;right:22%;top:24%;background:rgba(30,58,138,.35);animation-delay:-3s}
-.hero{position:absolute;inset:11vh 2vw 2.4vh;display:flex;flex-direction:column;align-items:center}
-.nickwrap{position:relative;flex:1 1 0;min-height:24vh;width:100%;display:flex;justify-content:center;align-items:flex-end;margin-top:-.8vh}
-.disc{position:absolute;left:50%;bottom:1.2vh;height:88%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 42% 32%,#fff,#E7F0FF 72%);box-shadow:0 0 0 1.8vh rgba(255,255,255,.7),0 3vh 8vh rgba(29,78,216,.14)}
-body.talking .disc::after,body.listening .disc::after{content:"";position:absolute;inset:0;border-radius:50%;border:.35vh solid rgba(var(--hc),.4);animation:hp 1.1s ease-out infinite}
-@keyframes hp{0%{transform:scale(1);opacity:1}100%{transform:scale(1.13);opacity:0}}
-#nick{position:relative;height:calc(100% - 3.6vh);max-height:68vh;width:auto;margin-bottom:3.6vh;filter:drop-shadow(0 2.4vh 2.2vh rgba(30,58,138,.26));animation:float 4s ease-in-out infinite,pop .8s cubic-bezier(.2,1.3,.4,1) both}
-body.talking #nick{animation:bob .45s ease-in-out infinite}
-@keyframes pop{from{opacity:0;transform:scale(.88) translateY(4vh)}}
+.eq{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:30vh;height:3.4vh;display:flex;gap:.7vh;align-items:flex-end;justify-content:center}
+.eq i{flex:1;height:.6vh;border-radius:1vh;background:linear-gradient(180deg,var(--pink),var(--violet));opacity:.9;transition:height .1s}
 @keyframes float{50%{transform:translateY(-1.3vh)}}
 @keyframes bob{50%{transform:translateY(-.8vh) rotate(-.6deg)}}
-.eq{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:30vh;height:3.4vh;display:flex;gap:.7vh;align-items:flex-end;justify-content:center}
-.eq i{flex:1;height:.6vh;border-radius:1vh;background:rgb(var(--hc));opacity:.8;transition:height .1s}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(4vh)}}
 .m-eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
 .nk-joy{display:none}
 #nick[data-f=joy] .nk-eyes{display:none}#nick[data-f=joy] .nk-joy{display:inline}
 #nick[data-f=think] .nk-eyes{transform:translate(2px,-4px)}
 #nick[data-f=sleep] .m-eye{animation:none;transform:scaleY(.08)}
-/* ---------- กล่องข้อความ (โค้งมน หางมน เด้งขึ้นเบาๆ) ---------- */
-.bubbles{position:relative;z-index:3;flex:0 0 auto;width:min(76%,920px);display:flex;flex-direction:column;align-items:center;gap:1.8vh}
-.bu{max-width:100%;background:linear-gradient(135deg,var(--royal),var(--sky));color:#fff;border-radius:24px;padding:1.2vh 2.6vh;font-size:2.6vh;font-weight:500;display:flex;gap:1.3vh;align-items:center;box-shadow:0 1vh 2.6vh rgba(29,78,216,.28);animation:fadeup .35s both}
+/* ---------- กล่องข้อความ (ขอบไล่สี หางมน เด้งขึ้นเบาๆ) ---------- */
+.bubbles{position:relative;z-index:3;flex:0 0 auto;width:min(72%,980px);display:flex;flex-direction:column;align-items:center;gap:1.8vh}
+.bu{max-width:100%;background:linear-gradient(135deg,#22A7F0,#7C3AED);color:#fff;border-radius:24px;padding:1.2vh 2.6vh;font-size:2.6vh;font-weight:500;display:flex;gap:1.3vh;align-items:center;box-shadow:0 1vh 2.6vh rgba(124,58,237,.3);animation:fadeup .35s both}
 @keyframes fadeup{from{opacity:0;transform:translateY(1.6vh)}}
 .bu.interim{opacity:.85;font-style:italic}.bu .ic{flex:none;width:3.4vh;height:3.4vh;color:#FFE08A}
 .bnw{position:relative;width:100%}
 .bnw.pop{animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes popin{from{opacity:0;transform:translateY(2.2vh) scale(.92)}}
-.bn{position:relative;background:#fff;border:2px solid var(--bd);border-radius:clamp(24px,2.7vh,28px);padding:3.4vh 3.6vh 2.6vh;font-size:3.1vh;font-weight:400;line-height:1.65;color:var(--ink);
-  max-height:30vh;overflow:auto;white-space:pre-line;text-align:left;scrollbar-width:none;box-shadow:0 1.2vh 3.8vh rgba(14,165,233,.2),0 .3vh 1vh rgba(30,58,138,.08);transition:box-shadow .3s}
+.bn{position:relative;border:3px solid transparent;border-radius:clamp(24px,2.7vh,28px);padding:3.4vh 3.6vh 2.6vh;font-size:3.1vh;font-weight:400;line-height:1.65;color:var(--ink);
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#7C3AED,#FF4FA3,#FFB800) border-box;max-height:30vh;overflow:auto;white-space:pre-line;text-align:left;scrollbar-width:none;
+  box-shadow:0 1.2vh 3.8vh rgba(124,58,237,.22),0 .3vh 1vh rgba(76,29,149,.08);transition:box-shadow .3s}
 .bn::-webkit-scrollbar{display:none}.bn.ctr{text-align:center}
-body.talking .bn{box-shadow:0 1.2vh 3.8vh rgba(14,165,233,.28),0 0 0 .6vh rgba(14,165,233,.14)}
-.who{position:absolute;left:3.2vh;top:-2vh;z-index:2;display:flex;align-items:center;gap:1vh;background:linear-gradient(135deg,var(--royal),var(--sky));color:#fff;font-size:2.1vh;font-weight:600;padding:.5vh 1.8vh .5vh 1.3vh;border-radius:3vh;box-shadow:0 .8vh 1.8vh rgba(29,78,216,.3)}
-.who>i{width:1.3vh;height:1.3vh;border-radius:50%;background:#4ade80;box-shadow:0 0 1vh #4ade80}
+body.talking .bn{box-shadow:0 1.2vh 3.8vh rgba(255,79,163,.3),0 0 0 .7vh rgba(124,58,237,.12)}
+.who{position:absolute;left:3.2vh;top:-2.1vh;z-index:2;display:flex;align-items:center;gap:1vh;background:linear-gradient(135deg,#7C3AED,#FF4FA3);color:#fff;font-size:2.1vh;font-weight:600;padding:.5vh 1.8vh .5vh 1.3vh;border-radius:3vh;box-shadow:0 .8vh 1.8vh rgba(124,58,237,.35)}
+.who>i{width:1.3vh;height:1.3vh;border-radius:50%;background:#7CFFB0;box-shadow:0 0 1vh #7CFFB0}
 .spk{display:none;align-items:flex-end;gap:.35vh;height:2vh}.spk b{width:.45vh;height:.8vh;border-radius:1vh;background:#fff;animation:spk .6s ease-in-out infinite}.spk b:nth-child(2){animation-delay:.15s}.spk b:nth-child(3){animation-delay:.3s}
 @keyframes spk{50%{height:2vh}}
 body.talking .spk{display:inline-flex}body.talking .who>i{animation:pulse .5s infinite}
-.tail{position:absolute;left:50%;bottom:-1.55vh;width:3.2vh;height:3.2vh;margin-left:-1.6vh;background:#fff;border-right:2px solid var(--bd);border-bottom:2px solid var(--bd);border-radius:0 0 1.2vh 0;transform:rotate(45deg)}
-.bnw.dots .bn::after{content:"● ● ●";letter-spacing:.8vh;color:#9DB9EC;animation:pulse 1s infinite}
+.tail{position:absolute;left:50%;bottom:-1.7vh;width:3.2vh;height:3.2vh;margin-left:-1.6vh;background:#fff;border-right:3px solid #E060C8;border-bottom:3px solid #E060C8;border-radius:0 0 1.2vh 0;transform:rotate(45deg)}
+.bnw.dots .bn::after{content:"● ● ●";letter-spacing:.8vh;color:#C4B0F5;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.ver{position:fixed;left:1.8vw;bottom:1vh;font-size:1.35vh;color:rgba(30,58,138,.4);z-index:2;pointer-events:none;letter-spacing:.1vh}
-/* ---------- แผงเนื้อหา ---------- */
+.ver{position:fixed;left:2.4vw;bottom:1vh;font-size:1.35vh;color:rgba(59,29,143,.4);z-index:2;pointer-events:none;letter-spacing:.1vh}
+/* ---------- Dock แบบ macOS (ขยายตามนิ้ว/เมาส์) ---------- */
+.dock{position:fixed;left:50%;bottom:2.2vh;transform:translateX(-50%);z-index:30}
+.dock-in{height:14vh;display:flex;align-items:flex-end;gap:1.6vh;padding:1.2vh 2.2vh;touch-action:none;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.95);border-radius:5vh;
+  box-shadow:0 2.4vh 6vh rgba(124,58,237,.26),0 .5vh 1.4vh rgba(76,29,149,.1);animation:dockin .8s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes dockin{from{opacity:0;transform:translateY(12vh)}}
+.di{--w:8.6vh;position:relative;width:var(--w);flex:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.7vh;font:inherit;color:var(--ink)}
+.dic{position:relative;width:100%;aspect-ratio:1;border-radius:27%;display:grid;place-items:center;overflow:hidden;color:#fff;background:linear-gradient(145deg,var(--a),var(--b));
+  box-shadow:0 1vh 2.2vh color-mix(in srgb,var(--b) 50%,transparent),inset 0 .25vh 0 rgba(255,255,255,.55),inset 0 -.4vh 0 rgba(0,0,0,.1)}
+.dic::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.42),transparent 48%)}
+.dic .ico{position:relative;z-index:1;width:56%;height:56%;filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.18))}
+.dl{font-size:1.8vh;font-weight:600;white-space:nowrap;line-height:1.1;margin:0 -1vh}
+.di.act::before{content:"";position:absolute;bottom:-1.1vh;width:.9vh;height:.9vh;border-radius:50%;background:var(--violet)}
+.dic.bounce{animation:dbounce .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes dbounce{0%,100%{translate:0 0}25%{translate:0 -3.4vh}55%{translate:0 0}75%{translate:0 -1.4vh}}
+.di:active .dic{filter:brightness(.92)}
+.di.talk .dic{animation:talkglow 2.6s ease-in-out infinite}
+@keyframes talkglow{50%{box-shadow:0 1vh 3.4vh rgba(255,79,163,.7),inset 0 .25vh 0 rgba(255,255,255,.55),inset 0 -.4vh 0 rgba(0,0,0,.1)}}
+.di.talk.on .dic{background:linear-gradient(145deg,#FF3D6E,#FF8A00);animation:ring 1.1s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,61,110,.6)}100%{box-shadow:0 0 0 3.2vh rgba(255,61,110,0)}}
+/* ---------- แผงเนื้อหา / พิมพ์ / เลือกห้อง ---------- */
+
 .panel{position:absolute;inset:11vh 1.6vw 2.6vh .6vw;z-index:8;background:#fff;border-radius:5vh;box-shadow:0 2vh 7vh rgba(11,46,138,.22);display:flex;flex-direction:column;overflow:hidden;animation:slide .4s cubic-bezier(.2,1,.3,1) both}
 @keyframes slide{from{opacity:0;transform:translateX(6vh)}}
-body.pan .hero,body.pan .rings,body.pan .sp{visibility:hidden}
+
 .ph{display:flex;align-items:center;gap:2vh;padding:2.2vh 3vh 1.8vh;border-bottom:.25vh solid var(--tint)}
 .ph h2{flex:1;font-size:4.2vh;font-weight:900;color:var(--navy)}
 .ph .pn{height:9vh;width:auto;margin:-1vh 0}
@@ -348,79 +358,77 @@ zoom:1.45;font-size:16px;line-height:1.55;-webkit-user-select:none}
 .q-tips{background:var(--tint2);border-radius:18px;padding:1rem 1.4rem;margin:1rem 0}.q-tips ol{margin:.4rem 0 0 1.2rem;line-height:1.6;color:#4b5b88}
 .q-note{color:#7a88b0;font-size:.85rem}.q-empty{text-align:center;padding:2rem}.q-empty .mascot{height:120px;width:auto}
 
-/* ===== v7: ฟ้า-น้ำเงิน #DCEDFA #5B9BF3 #1445E5 + น้ำเงินเข้ม-ม่วง #2B209E #4335CB, การ์ดแยกชั้นชัด ===== */
-.bg{background:radial-gradient(80vh 70vh at 64% 48%,#F4F9FF 0%,rgba(244,249,255,0) 70%),linear-gradient(160deg,#E6F1FC 0%,#DCEDFA 55%,#CFE4F8 100%)}
-.bg::before{background-image:linear-gradient(rgba(43,32,158,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,32,158,.05) 1px,transparent 1px)}
-.bg::after{left:auto;right:-16vh;bottom:-24vh;background:radial-gradient(circle,rgba(67,53,203,.18),transparent 68%)}
-.menu{background:rgba(255,255,255,.92);border-color:#fff;box-shadow:0 2.4vh 6vh rgba(43,32,158,.18),0 .5vh 1.4vh rgba(43,32,158,.08)}
-.menu button{box-shadow:0 .9vh 2.2vh rgba(43,32,158,.10),inset 0 .15vh 0 #fff,0 0 0 1px #E3EDFB}
-.menu button:active,.menu button.act{box-shadow:0 0 0 .45vh var(--royal),0 .9vh 2.2vh rgba(43,32,158,.12)}
-.menu .ic{box-shadow:0 .8vh 1.8vh rgba(20,69,229,.30),inset 0 .2vh 0 rgba(255,255,255,.4)}
-.menu .talk{background:linear-gradient(120deg,#2B209E,#4335CB 48%,#1445E5);box-shadow:0 1.6vh 3.8vh rgba(67,53,203,.42),inset 0 .25vh 0 rgba(255,255,255,.28)}
-.menu .talk .ico .ac{stroke:var(--violet)}
-.menu .talk.on{background:linear-gradient(120deg,#1B1470,#4335CB);animation:ring 1.2s infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(67,53,203,.55)}100%{box-shadow:0 0 0 3.2vh rgba(67,53,203,0)}}
-.top{border-color:#fff;box-shadow:var(--sh2)}
-.herocard{position:absolute;inset:11vh 2vw 2.4vh;overflow:hidden;border-radius:4.6vh;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.66));
-  border:1.5px solid #fff;box-shadow:var(--sh2),inset 0 -9vh 10vh -9vh rgba(67,53,203,.12)}
-.herocard .rings{top:54%}
-.herocard::before{content:"";position:absolute;left:-8vh;top:-8vh;width:30vh;height:30vh;border-radius:50%;background:radial-gradient(circle,rgba(91,155,243,.22),transparent 70%)}
-.hero{inset:11vh 2vw 2.4vh;padding:2.4vh 1vw 0}
-.disc{background:radial-gradient(circle at 42% 30%,#fff,#E4EEFF 70%);box-shadow:0 0 0 1.8vh rgba(255,255,255,.8),0 3vh 8vh rgba(43,32,158,.16)}
-.bn{border-radius:28px;border-color:var(--bd);box-shadow:0 1.2vh 3.6vh rgba(91,155,243,.28),0 .3vh 1vh rgba(43,32,158,.08)}
-body.talking .bn{box-shadow:0 1.2vh 3.8vh rgba(67,53,203,.24),0 0 0 .6vh rgba(67,53,203,.12)}
-.who{background:linear-gradient(135deg,var(--violet),var(--royal));box-shadow:0 .8vh 1.8vh rgba(67,53,203,.32)}
-.bu{background:linear-gradient(135deg,var(--navy),var(--royal));box-shadow:0 1vh 2.6vh rgba(43,32,158,.3)}
-.btn{background:linear-gradient(120deg,var(--violet),var(--royal))}
-.qroot .btn-accent{background:linear-gradient(120deg,var(--violet),var(--royal));color:#fff}
-.qroot .t-blue{--tc:#1445E5;--tc2:#5B9BF3;--tbg:#E3EBFE}.qroot .t-sky{--tc:#0284C7;--tc2:#7DD3FC;--tbg:#E0F2FE}
-.qroot .t-gold{--tc:#2B209E;--tc2:#7B72E6;--tbg:#E9E7FB}.qroot .t-mint{--tc:#0369A1;--tc2:#38BDF8;--tbg:#DDF1FB}
-.qroot .t-rose{--tc:#4335CB;--tc2:#8B80F5;--tbg:#ECEAFD}.qroot .t-violet{--tc:#334155;--tc2:#94A3B8;--tbg:#E8EDF3}
-body.pan .hero,body.pan .herocard{visibility:hidden}
-.ver::after{content:' · css v10'}
 
-/* ===== v8: น้องนิก 3 มิติ (ไวนิลเงานุ่ม) + การเคลื่อนไหวนุ่มนวล ===== */
-.nickwrap{perspective:1100px}
+/* ===== น้องนิก 3 มิติ ===== */
 .nk3d{position:relative;height:calc(100% - 3.6vh);max-height:68vh;margin-bottom:3.6vh;display:flex;justify-content:center;align-items:flex-end;transform-style:preserve-3d;will-change:transform}
-#nick{height:100%;max-height:none;margin:0;filter:drop-shadow(0 2.6vh 2.4vh rgba(43,32,158,.22)) drop-shadow(0 .4vh .8vh rgba(43,32,158,.12))}
-.n3-body,.n3-head,.n3-armL,.n3-armR{transform-box:view-box}
-.n3-body{transform-origin:100px 214px;animation:n3breath 4s ease-in-out infinite}
-.n3-head{transform-origin:100px 148px;animation:n3head 6s ease-in-out infinite}
-.n3-armR{transform-origin:154px 172px;animation:n3wave 2.6s ease-in-out infinite}
-.n3-armL{transform-origin:46px 172px;animation:n3armL 5s ease-in-out infinite}
+#nick{position:relative;height:100%;width:auto;filter:drop-shadow(0 2.8vh 2.4vh rgba(124,58,237,.28)) drop-shadow(0 .4vh .8vh rgba(76,29,149,.14));animation:float 4s ease-in-out infinite,pop .8s cubic-bezier(.2,1.3,.4,1) both}
+body.talking #nick{animation:bob .45s ease-in-out infinite}
+.n3-body,.n3-head,.n3-armL,.n3-armR,.n3-legs{transform-box:view-box}
+.n3-body{transform-origin:100px 198px;animation:n3breath 4s ease-in-out infinite}
+.n3-head{transform-origin:100px 152px;animation:n3head 6s ease-in-out infinite}
+.n3-armR{transform-origin:142px 169px;animation:n3wave 2.6s ease-in-out infinite}
+.n3-armL{transform-origin:58px 169px;animation:n3armL 5s ease-in-out infinite}
+.n3-legs{transform-origin:100px 192px;animation:n3legs 3.2s ease-in-out infinite}
 @keyframes n3breath{50%{transform:scaleY(1.012)}}
 @keyframes n3head{0%,100%{transform:rotate(0)}30%{transform:rotate(1.7deg) translateY(-.6px)}65%{transform:rotate(-1.5deg)}}
 @keyframes n3wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
 @keyframes n3armL{50%{transform:rotate(2.5deg)}}
+@keyframes n3legs{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
 body.talking .n3-head{animation:n3talk .55s ease-in-out infinite}
 @keyframes n3talk{50%{transform:translateY(-1.8px) rotate(.9deg)}}
 #nick[data-f=sleep] .n3-armR,#nick[data-f=sleep] .n3-head{animation:none}
-/* ===== v9: น้องนิกทรงการ์ตูน 3 มิติ หัวโต ตัวป้อม ===== */
-.n3-body{transform-origin:100px 198px}
-.n3-head{transform-origin:100px 152px}
-.n3-armR{transform-origin:142px 169px}
-.n3-armL{transform-origin:58px 169px}
-.n3-legs{transform-box:view-box;transform-origin:100px 192px;animation:n3legs 3.2s ease-in-out infinite}
-@keyframes n3legs{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
-#nick{filter:drop-shadow(0 2.8vh 2.4vh rgba(43,79,208,.24)) drop-shadow(0 .4vh .8vh rgba(43,32,158,.12))}
-.disc{background:radial-gradient(circle at 42% 30%,#EAF2FF,#D2E1FA 72%)}
-.n3-armR{transform-origin:142px 169px}
-/* ===== v10: ฟอนต์ Prompt, แก้สีปุ่มในเกมการ์ด, เมนู 7 ปุ่ม ===== */
-html,body,.qroot,.qroot *{font-family:"Prompt","Kanit","Noto Sans Thai",system-ui,sans-serif}
-.qroot .btn-accent{background:linear-gradient(120deg,#4335CB,#1445E5);color:#fff}
-.qroot .btn-primary{background:#1445E5;color:#fff}
-.menu .wide{grid-column:1/3;grid-auto-flow:column;justify-content:center;gap:2vh;height:9.6vh}
-.menu .wide .ic{width:5.6vh;height:5.6vh;padding:1.2vh}
-/* ===== โทนทางเลือก: AI Application (ม่วง · น้ำเงิน · เข้ม) — เปิดด้วย ?theme=ai , ปิดด้วย ?theme=blue ===== */
-body.theme-ai{--royal:#6D28D9;--sky:#3B82F6;--navy:#312E81;--navy9:#1E1B4B;--ink:#1E1B4B;--mut:#6B6B99;--tint:#EEE9FF;--tint2:#F6F3FF;--line:#DDD6FE;--bd:#D4C8FF;--bg:#F6F4FC;--hc:109,40,217}
-body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(49,46,129,.055) 1px,transparent 1px)}
 
+/* ===== v11: แผงเนื้อหา + สีสดใส ===== */
+.panel{inset:9.5vh 3vw 17.6vh 3vw}
+body.pan .hero{visibility:hidden}
+.ph h2{color:var(--navy)}
+.btn{background:linear-gradient(120deg,var(--violet),var(--pink));box-shadow:0 1vh 2.4vh rgba(124,58,237,.3)}
+.btn.sec{background:var(--tint);color:var(--navy);box-shadow:none}
+.chip.lv{background:#FFF1C7;color:#8A5A00}
+.chip.on{background:var(--violet)}
+.card{background:linear-gradient(160deg,#fff,var(--tint2));border-color:var(--line)}
+.rooms .row .ic{background:linear-gradient(145deg,var(--g1,#22A7F0),var(--g2,#7C3AED))}
+.typebar button{background:linear-gradient(135deg,var(--violet),var(--pink))}
+.typebar .x{background:var(--tint)}
+
+/* ===== เกมการ์ด: ป้ายห้อยสายคล้อง (Lanyard Rail) สีสดใส ===== */
+.qroot .t-blue{--tc:#2563EB;--tc2:#60A5FA;--tbg:#E3EDFF}.qroot .t-sky{--tc:#0EA5E9;--tc2:#5EDBFF;--tbg:#DDF5FF}
+.qroot .t-gold{--tc:#F59E0B;--tc2:#FFD23F;--tbg:#FFF3D0}.qroot .t-mint{--tc:#10B981;--tc2:#5DE5B3;--tbg:#D9F8EC}
+.qroot .t-rose{--tc:#EC4899;--tc2:#FF8AC4;--tbg:#FFE3F1}.qroot .t-violet{--tc:#7C3AED;--tc2:#B79CFF;--tbg:#EEE5FF}
+.qroot{zoom:1.12}
+.qroot,.qroot *{font-family:"IBM Plex Sans Thai","Noto Sans Thai","Prompt",system-ui,sans-serif}
+.qroot .btn-accent{background:linear-gradient(120deg,#7C3AED,#FF4FA3);color:#fff}
+.qroot .btn-primary{background:#7C3AED;color:#fff}
+.qroot .progress i{background:linear-gradient(90deg,#FF4FA3,#FFB800,#19C37D,#22A7F0,#7C3AED)}
+.qroot .qgrid{display:flex;justify-content:center;gap:clamp(.6rem,1.5vw,1.3rem);padding:.7rem .4rem 1.6rem;position:relative}
+.qroot .qgrid::before{content:"";position:absolute;left:0;right:0;top:.95rem;height:.9rem;border-radius:99px;z-index:0;
+  background:linear-gradient(to bottom,#fff,#DAD6F0 42%,#9C94C8 72%,#6D63A0);box-shadow:0 .5rem .9rem rgba(76,29,149,.2)}
+.qroot .qcard{flex:1 1 0;min-width:0;max-width:14.5rem;position:relative;padding-top:3.3rem;transform-origin:50% 0;rotate:calc(var(--sw,0)*1deg);z-index:1;transition:translate .35s cubic-bezier(.3,1.5,.5,1),scale .3s}
+.qroot .qcard::before{content:"";position:absolute;left:50%;top:1.1rem;width:1.15rem;height:3.4rem;margin-left:-.58rem;z-index:0;border-radius:.2rem;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 2px,transparent 2px 5px),linear-gradient(90deg,var(--tc),var(--tc2) 50%,var(--tc));box-shadow:0 .3rem .5rem rgba(0,0,0,.2)}
+.qroot .qcard::after{content:"";position:absolute;left:50%;top:3.9rem;width:2.5rem;height:1.05rem;margin-left:-1.25rem;z-index:3;border-radius:.3rem .3rem .65rem .65rem;
+  background:linear-gradient(180deg,#fff,#B9B4DA);box-shadow:0 .2rem .4rem rgba(0,0,0,.28)}
+.qroot .qc-frame{border:0;border-radius:1.15rem;overflow:hidden;box-shadow:0 .9rem 1.9rem rgba(31,17,71,.22),0 .15rem .3rem rgba(31,17,71,.12);background:#fff;position:relative}
+.qroot .qc-frame::before{content:"";position:absolute;z-index:2;top:.55rem;left:50%;width:2.2rem;height:.5rem;margin-left:-1.1rem;border-radius:9px;background:var(--bg);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.qroot .qc-art{height:8.4rem;padding-top:1rem}.qroot .qc-art .mascot{height:7.2rem}
+.qroot .qc-tag{display:none}
+.qroot .qc-body{padding:.7rem .85rem 1rem}
+.qroot .qc-title{font-size:1rem}.qroot .qc-desc{font-size:.82rem;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.qroot .qcard.is-picked{translate:0 1.1rem;scale:1.05}
+.qroot .qcard.is-picked .qc-frame{transform:none;box-shadow:0 0 0 .22rem var(--tc),0 1.2rem 2.2rem color-mix(in srgb,var(--tc) 45%,transparent)}
+.qroot .qgrid.has-pick .qcard:not(.is-picked) .qc-frame{opacity:.62}
+.qroot .qgrid.is-avoid .qcard.is-picked .qc-frame{box-shadow:0 0 0 .22rem #E11D48,0 1.2rem 2.2rem rgba(225,29,72,.35);filter:grayscale(.55)}
+.qroot .qc-check{top:.5rem;right:.5rem;z-index:3}
+.qroot .qcard:active .qc-frame{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.cf,.disc::before{animation:none}}
+
+.ver::after{content:' · css v11'}
 
 </style>
 
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:4vh;font:700 3vh sans-serif;color:#0B2E8A;background:#EAF3FF;z-index:99">กำลังโหลดน้องนิก…</div>
+<div id="boot" style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:4vh;font:700 3vh sans-serif;color:#3B1D8F;background:#FAF8FE;z-index:99">กำลังโหลดน้องนิก…</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9E6FA"/></linearGradient>
 <linearGradient id="mgFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17358F"/><stop offset="1" stop-color="#071F63"/></linearGradient>
@@ -444,28 +452,17 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
 <filter id="n3B3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
 <filter id="mgGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path class="ac" d="M12 18v3M9 21h6"/></symbol><symbol id="i-programs" viewBox="0 0 24 24"><path d="M3 9 12 4.5 21 9l-9 4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/><path class="ac" d="M21 9v5.5"/></symbol><symbol id="i-admission" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="ac" d="M8.5 13h7M8.5 16.5h4.5"/></symbol><symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/><path d="M10 20.5h4"/><path class="ac" d="M12 7.5v3.5"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M7.5 15l1 4.5h2.2"/><path class="ac" d="M18.5 9.5a4 4 0 0 1 0 5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="ac" cx="12" cy="10" r="2.4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V16.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path class="ac" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="m16 9.5 5 5M21 9.5l-5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path class="ac" d="m18 6-12 12"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path class="ac" d="m21 3-6.5 18-4-7.5L3 9.5z"/></symbol><symbol id="i-certificate" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 8.5h9M7.5 11.5h5"/><path class="ac" d="M15.5 16 14.5 21l2-1.2 2 1.2-1-5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="ac" d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.6"/></symbol><symbol id="i-contact" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.5 4-2 1.3a10 10 0 0 0 5.4 5.4l1.3-2 4 1.5v2.7a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/><path class="ac" d="M14.5 4.5a5 5 0 0 1 5 5"/></symbol></svg>
-<div class="ver">UI v10 · 10 ธ.ค. 2569</div>
-<div class="bg"></div>
-<div class="app">
-  <nav class="menu" aria-label="เมนู">
-    <button class="talk" id="talk" type="button"><span class="ic"><svg class="ico"><use href="#i-mic"/></svg></span><span>คุยกับน้อง</span></button>
-    <button type="button" data-p="programs" style="--i:1;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-programs"/></svg></span>หลักสูตร</button>
-    <button type="button" data-p="admission" style="--i:2;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>สมัครเรียน</button>
-    <button type="button" data-p="career" style="--i:3;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-opportunities"/></svg></span>แนะแนว</button>
-    <button type="button" data-p="news" style="--i:4;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-news"/></svg></span>ข่าวสาร</button>
-        <button type="button" data-p="contact" style="--i:6;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-contact"/></svg></span>ติดต่อ</button>
-    <button type="button" id="goBtn" style="--i:7;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-map"/></svg></span>พาไป</button>
-    <button type="button" class="wide" id="typeBtn" style="--i:8;--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span>พิมพ์</button>
-  </nav>
-  <main class="stage" id="stage">
-    <div class="top"><span class="clock" id="clock"></span><i class="sep"></i><button type="button" id="mute" aria-label="เปิดปิดเสียง"><svg class="ico"><use href="#i-volume"/></svg></button></div>
-    <div class="herocard"><div class="rings"></div><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div>
-    <div class="hero">
-      <div class="bubbles">
-        <div class="bu" id="bu" hidden><span class="ic"><svg class="ico"><use href="#i-mic"/></svg></span><span id="buT"></span></div>
+<div class="ver">UI v11 · 10 ธ.ค. 2569</div>
+<div class="bg"><i class="cf " style="--x:4%;--y:18%;--c:#FF4FA3;--s:1.7vh;--d:0s"></i><i class="cf sq" style="--x:9%;--y:62%;--c:#FFB800;--s:1.3vh;--d:-1s"></i><i class="cf tri" style="--x:15%;--y:86%;--c:#19C37D;--s:1.9vh;--d:-2s"></i><i class="cf sq" style="--x:93%;--y:22%;--c:#22A7F0;--s:1.6vh;--d:-3s"></i><i class="cf " style="--x:88%;--y:58%;--c:#FF4FA3;--s:1.2vh;--d:-4s"></i><i class="cf tri" style="--x:96%;--y:80%;--c:#7C3AED;--s:1.8vh;--d:-5s"></i><i class="cf " style="--x:22%;--y:8%;--c:#7C3AED;--s:1.2vh;--d:-2s"></i><i class="cf tri" style="--x:74%;--y:7%;--c:#FFB800;--s:1.6vh;--d:-1s"></i><i class="cf sq" style="--x:30%;--y:90%;--c:#22A7F0;--s:1.4vh;--d:-3s"></i><i class="cf " style="--x:66%;--y:92%;--c:#19C37D;--s:1.2vh;--d:-4s"></i></div>
+<main class="stage" id="stage">
+<div class="brandpill"><span class="bdot">N</span>NICC Smart Guild</div>
+<div class="top"><span class="clock" id="clock"></span><i class="sep"></i><button type="button" id="mute" aria-label="เปิดปิดเสียง"><svg class="ico"><use href="#i-volume"/></svg></button></div>
+<div class="hero">
+<div class="bubbles">
+<div class="bu" id="bu" hidden><span class="ic"><svg class="ico"><use href="#i-mic"/></svg></span><span id="buT"></span></div>
         <div class="bnw" id="bnw" hidden><div class="who"><i></i><span id="whoT">น้องนิก</span><span class="spk"><b></b><b></b><b></b></span></div><div class="bn" id="bn"></div><i class="tail"></i></div>
-      </div>
-      <div class="nickwrap"><div class="disc"></div>
+</div>
+<div class="nickwrap"><div class="disc"></div>
 <div class="nk3d"><svg id="nick" data-f="normal" viewBox="-8 0 222 236" role="img" aria-label="น้องนิก" xmlns="http://www.w3.org/2000/svg">
 <ellipse cx="100" cy="229" rx="50" ry="6.5" fill="#2B4FD0" opacity=".3" filter="url(#n3B3)"/>
 <g class="n3-legs">
@@ -520,13 +517,22 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
 </g>
 </svg></div>
 <div class="eq" id="eq"></div></div>
-    </div>
-    <section class="panel" id="panel" hidden>
+</div>
+<section class="panel" id="panel" hidden>
       <div class="ph"><h2 id="pT"></h2><span id="pN"></span><button type="button" id="pX" aria-label="ปิด"><svg class="ico"><use href="#i-close"/></svg></button></div>
       <div class="pb" id="pB"></div>
     </section>
-  </main>
-</div>
+</main>
+<nav class="dock" aria-label="เมนู"><div class="dock-in">
+<button type="button" class="di talk" id="talk" style="--a:#7C3AED;--b:#FF4FA3"><span class="dic"><svg class="ico"><use href="#i-mic"/></svg></span><span class="dl">คุยกับน้อง</span></button>
+<button type="button" class="di" data-p="programs" style="--a:#2563EB;--b:#38BDF8"><span class="dic"><svg class="ico"><use href="#i-programs"/></svg></span><span class="dl">หลักสูตร</span></button>
+<button type="button" class="di" data-p="admission" style="--a:#10B981;--b:#5DE5B3"><span class="dic"><svg class="ico"><use href="#i-admission"/></svg></span><span class="dl">สมัครเรียน</span></button>
+<button type="button" class="di" data-p="career" style="--a:#F59E0B;--b:#FFD23F"><span class="dic"><svg class="ico"><use href="#i-opportunities"/></svg></span><span class="dl">แนะแนว</span></button>
+<button type="button" class="di" data-p="news" style="--a:#FF4FA3;--b:#FF7A59"><span class="dic"><svg class="ico"><use href="#i-news"/></svg></span><span class="dl">ข่าวสาร</span></button>
+<button type="button" class="di" data-p="contact" style="--a:#06B6D4;--b:#3B82F6"><span class="dic"><svg class="ico"><use href="#i-contact"/></svg></span><span class="dl">ติดต่อ</span></button>
+<button type="button" class="di" id="goBtn" style="--a:#8B5CF6;--b:#6366F1"><span class="dic"><svg class="ico"><use href="#i-map"/></svg></span><span class="dl">พาไป</span></button>
+<button type="button" class="di" id="typeBtn" style="--a:#84CC16;--b:#22C55E"><span class="dic"><svg class="ico"><use href="#i-chat"/></svg></span><span class="dl">พิมพ์</span></button>
+</div></nav>
 <div class="typebar" id="typebar" hidden>
   <button class="x" type="button" id="typeX" aria-label="ปิด"><svg class="ico"><use href="#i-close"/></svg></button>
   <input id="typeIn" type="text" placeholder="พิมพ์คำถามที่นี่…" autocomplete="off">
@@ -535,13 +541,12 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
 <div class="rooms" id="rooms" hidden><div>
   <h2>ให้น้องพาไปที่ไหนดี</h2>
   <div class="row">
-    <button type="button" data-room="registrar" data-name="ห้องทะเบียน" style="--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>ทะเบียน</button>
-    <button type="button" data-room="finance" data-name="ห้องการเงิน" style="--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-certificate"/></svg></span>การเงิน</button>
-    <button type="button" data-room="activity" data-name="ห้องกิจกรรม" style="--g1:#0EA5E9;--g2:#1D4ED8"><span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span>กิจกรรม</button>
+    <button type="button" data-room="registrar" style="--g1:#22A7F0;--g2:#7C3AED" data-name="ห้องทะเบียน"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>ทะเบียน</button>
+    <button type="button" data-room="finance" style="--g1:#19C37D;--g2:#22A7F0" data-name="ห้องการเงิน"><span class="ic"><svg class="ico"><use href="#i-certificate"/></svg></span>การเงิน</button>
+    <button type="button" data-room="activity" style="--g1:#FFB800;--g2:#FF4FA3" data-name="ห้องกิจกรรม"><span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span>กิจกรรม</button>
   </div>
   <button class="close" type="button" id="roomsX">ยกเลิก</button>
 </div></div>
-
 <script>
 /* ตรวจว่าไฟล์ครบ: ถ้า styles.css ไม่ถูกโหลด จะขึ้นข้อความบอกแทนหน้าพัง */
 (function () {
@@ -550,7 +555,7 @@ body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 
   if (getComputedStyle(document.documentElement).getPropertyValue('--navy')) b.remove();
   else b.textContent = 'ไม่พบไฟล์ styles.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
 })();
-console.log('NICC Robot UI v10');
+console.log('NICC Robot UI v11');
 /* ===== ตั้งค่า ===== */
 const GAS = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';                       // Google Apps Script Web App (askAI / getBootstrap)
 const ROBOT_API = 'http://192.168.1.45';     // ที่อยู่ตัวควบคุมหุ่น — เปลี่ยนให้ตรงของจริง
@@ -1437,7 +1442,7 @@ function questAct(el) {
   else if (a === 'quest-replay') questRestart('pick');
   else if (a === 'quest-classic') { questClearTimers(); questState().mode = 'classic'; renderCareerBody(); }
   else if (a === 'quest-mode') { questClearTimers(); state.quest = freshQuest('quest', 'intro'); renderCareerBody(); }
-  else if (a === 'program') { pKind = 'programs'; $('#pT').textContent = TITLES.programs; state.page = ''; questClearTimers(); document.querySelectorAll('.menu [data-p]').forEach(b => b.classList.toggle('act', b.dataset.p === 'programs')); V.programs(null, el.getAttribute('data-id')); }
+  else if (a === 'program') { pKind = 'programs'; $('#pT').textContent = TITLES.programs; state.page = ''; questClearTimers(); document.querySelectorAll('.dock [data-p]').forEach(b => b.classList.toggle('act', b.dataset.p === 'programs')); V.programs(null, el.getAttribute('data-id')); }
   else if (a === 'ask-about') ask(el.getAttribute('data-text') || '');
 }
 
@@ -1454,10 +1459,10 @@ const TITLES = { programs: 'หลักสูตร', admission: 'สมัค�
 const askBtn = (q, label) => '<button class="btn" data-ask="' + esc(q) + '">' + esc(label || 'ให้น้องช่วยอธิบาย') + '</button>';
 const P = $('#panel'), PB = $('#pB');
 
-function closePanel() { if (P.hidden) return; try { questClearTimers(); } catch (e) {} state.page = ''; P.hidden = true; document.body.classList.remove('pan'); pKind = ''; document.querySelectorAll('.menu .act').forEach(b => b.classList.remove('act')); }
+function closePanel() { if (P.hidden) return; try { questClearTimers(); } catch (e) {} state.page = ''; P.hidden = true; document.body.classList.remove('pan'); pKind = ''; document.querySelectorAll('.dock .act').forEach(b => b.classList.remove('act')); }
 function openPanel(kind) {
   touch(); stopSay(); bnw.hidden = true; bu.hidden = true; try { questClearTimers(); } catch (e) {} state.page = ''; pKind = kind;
-  document.querySelectorAll('.menu [data-p]').forEach(b => b.classList.toggle('act', b.dataset.p === kind));
+  document.querySelectorAll('.dock [data-p]').forEach(b => b.classList.toggle('act', b.dataset.p === kind));
   $('#pT').textContent = TITLES[kind];
   if (!$('#pN').firstChild) { const c = nick.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.setAttribute('class', 'pn'); $('#pN').appendChild(c); }
   P.hidden = false; document.body.classList.add('pan'); emo('happy');
@@ -1556,7 +1561,7 @@ $('#mute').onclick = () => {
 nick.onclick = () => { if (!busy) say(speaking ? 'ว่าไงครับ' : 'สวัสดีครับ มีอะไรให้ช่วยไหมครับ', { emo: 'happy' }); };
 
 /* เริ่มต้น: ทักทาย */
-setTimeout(() => say('สวัสดีครับ ผมน้องนิก ผู้ช่วยของวิทยาลัยการอาชีพนครศรีธรรมราช กดปุ่มทางซ้าย หรือคุยกับผมได้เลยครับ', { emo: 'happy' }), 700);
+setTimeout(() => say('สวัสดีครับ ผมน้องนิก ผู้ช่วยของวิทยาลัยการอาชีพนครศรีธรรมราช กดเมนูด้านล่าง หรือคุยกับผมได้เลยครับ', { emo: 'happy' }), 700);
 
 /* ===== น้องนิก 3 มิติ: เอียงตามนิ้ว/เมาส์ และแกว่งเบาๆ ตอนไม่มีใครแตะ ===== */
 (function () {
@@ -1575,6 +1580,85 @@ setTimeout(() => say('สวัสดีครับ ผมน้องนิก
     requestAnimationFrame(loop);
   })(0);
 })();
+
+/* ===== Dock แบบ macOS: ไอคอนขยายตามนิ้ว/เมาส์ (ทำด้วย JS ล้วน ไม่ต้องใช้ React) ===== */
+(function () {
+  const dock = document.querySelector('.dock-in');
+  if (!dock) return;
+  const items = [].slice.call(dock.querySelectorAll('.di'));
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MAX = 1.6;
+  let px = null, centers = [], cur = items.map(() => 1), raf = 0;
+  const baseW = () => innerHeight * 0.086;
+  function measure() {
+    items.forEach(it => it.style.setProperty('--w', baseW() + 'px'));
+    centers = items.map(it => { const r = it.getBoundingClientRect(); return r.left + r.width / 2; });
+  }
+  function frame() {
+    const sg = innerHeight * 0.085;
+    let moving = false;
+    items.forEach((it, i) => {
+      const t = px === null ? 1 : 1 + (MAX - 1) * Math.exp(-Math.pow(px - centers[i], 2) / (2 * sg * sg));
+      cur[i] += (t - cur[i]) * 0.28;
+      if (Math.abs(t - cur[i]) > 0.004) moving = true; else cur[i] = t;
+      it.style.setProperty('--w', (baseW() * cur[i]).toFixed(2) + 'px');
+    });
+    raf = moving || px !== null ? requestAnimationFrame(frame) : 0;
+  }
+  const go = () => { if (!raf && !reduce) raf = requestAnimationFrame(frame); };
+  dock.addEventListener('pointerenter', () => { if (px === null) measure(); });
+  dock.addEventListener('pointermove', e => { if (reduce) return; if (px === null) measure(); px = e.clientX; go(); });
+  dock.addEventListener('pointerdown', e => { if (reduce) return; if (px === null) measure(); px = e.clientX; go(); });
+  ['pointerleave', 'pointerup', 'pointercancel'].forEach(ev => dock.addEventListener(ev, () => { px = null; go(); }));
+  dock.addEventListener('click', e => {
+    const ic = e.target.closest('.di') && e.target.closest('.di').querySelector('.dic');
+    if (!ic) return;
+    ic.classList.remove('bounce'); void ic.offsetWidth; ic.classList.add('bounce');
+    setTimeout(() => ic.classList.remove('bounce'), 750);
+  });
+})();
+
+/* ===== เกมการ์ด: ป้ายห้อยสายคล้อง แกว่งตามนิ้ว/เมาส์ (Lanyard Rail แบบ JS ล้วน) ===== */
+(function () {
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let grid = null, sims = [], raf = 0, last = 0, lx = 0, lt = 0;
+  function kick(s, amt) {
+    const a = Math.max(-170, Math.min(170, amt)); s.v += a;
+    const i = sims.indexOf(s);
+    [i - 1, i + 1].forEach((j, k) => { if (sims[j]) sims[j].v += (k ? -1 : 1) * a * 0.35; });
+  }
+  function attach(g) {
+    grid = g;
+    sims = [].slice.call(g.querySelectorAll('.qcard')).map((el, i) => ({ el, a: 0, v: 0, ph: i * 1.37 }));
+    if (reduce) return;
+    g.addEventListener('pointermove', e => {
+      const now = performance.now(), vx = (e.clientX - lx) / Math.max(8, now - lt);
+      lx = e.clientX; lt = now;
+      const hit = sims.find(s => { const r = s.el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+      if (hit && hit !== g._hover) kick(hit, -vx * 90);
+      g._hover = hit || null;
+    });
+    g.addEventListener('pointerdown', e => {
+      const card = e.target.closest('.qcard'), s = sims.find(x => x.el === card);
+      if (s) kick(s, (Math.random() < 0.5 ? -1 : 1) * 70);
+    });
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function loop(t) {
+    if (!grid || !grid.isConnected) { raf = 0; grid = null; return; }
+    const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+    sims.forEach(s => {
+      const acc = -30 * s.a - 1.7 * s.v + 60 * Math.sin(t / 1800 + s.ph);   // แกว่งเบาๆ ตลอดเวลา
+      s.v += acc * dt; s.a += s.v * dt;
+      if (s.a > 22) s.a = 22; if (s.a < -22) s.a = -22;
+      s.el.style.setProperty('--sw', s.a.toFixed(2));
+    });
+    raf = requestAnimationFrame(loop);
+  }
+  const host = document.getElementById('pB');
+  if (host) new MutationObserver(() => { const g = document.getElementById('qgrid'); if (g && g !== grid) attach(g); }).observe(host, { childList: true, subtree: true });
+})();
+
 </script>
 </body>
 </html>
