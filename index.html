@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="app-version" content="13">
 <title>น้องนิก — NICC Robot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -422,7 +423,120 @@ body.pan .hero{visibility:hidden}
 .qroot .qcard:active .qc-frame{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.cf,.disc::before{animation:none}}
 
-.ver::after{content:' · css v11'}
+.ver::after{content:' · css v13'}
+
+/* ===== v13: ธีม Azure Flow (ฟ้าอะซัวร์ ขาวสะอาด) — ยกเว้นเกมแนะแนวที่คงสีสดไว้ ===== */
+:root{--violet:#1f80ff;--royal:#1f80ff;--sky:#5aa8ff;--pink:#5aa8ff;--navy:#16407f;--navy9:#102a54;--ink:#333333;--mut:#677184;--line:#e4e7ec;--bg:#ffffff;--tint:#dff2ff;--tint2:#f9fafb;--bd:#bfdcff;--accent:#1f80ff;--hc:31,128,255}
+body.listening{--hc:34,197,94}
+.bg{background:radial-gradient(60vh 50vh at 6% 8%,rgba(31,128,255,.13),transparent 70%),radial-gradient(55vh 46vh at 96% 10%,rgba(90,168,255,.17),transparent 70%),
+  radial-gradient(60vh 50vh at 8% 96%,rgba(223,242,255,.95),transparent 70%),radial-gradient(62vh 50vh at 94% 94%,rgba(31,128,255,.13),transparent 70%),
+  radial-gradient(70vh 60vh at 50% 44%,#fff 0%,rgba(255,255,255,0) 72%),#f6fafe}
+.bg::before{background-image:radial-gradient(rgba(31,128,255,.17) 1.2px,transparent 1.7px)}
+.cf{display:none}
+.brandpill{color:var(--navy)}
+.brandpill .bdot{background:var(--tint);color:#1f80ff;box-shadow:none;width:5.4vh;height:5.4vh}
+.brandpill .bdot svg{width:3.9vh;height:3.9vh}
+.disc{background:radial-gradient(circle at 42% 30%,#fff,#e9f4ff 72%);box-shadow:0 3vh 8vh rgba(31,128,255,.2)}
+.disc::before{background:conic-gradient(from 0deg,#1f80ff,#7cc4ff,#dff2ff,#3280ff,#1f80ff)}
+.eq i{background:linear-gradient(180deg,#5aa8ff,#1f80ff)}
+.bu{background:linear-gradient(135deg,#3b94ff,#1f80ff);box-shadow:0 1vh 2.6vh rgba(31,128,255,.32)}
+.bn{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#1f80ff,#7cc4ff) border-box;box-shadow:0 1.2vh 3.8vh rgba(31,128,255,.2),0 .3vh 1vh rgba(16,42,84,.08)}
+body.talking .bn{box-shadow:0 1.2vh 3.8vh rgba(31,128,255,.32),0 0 0 .7vh rgba(31,128,255,.12)}
+.who{background:linear-gradient(135deg,#3b94ff,#1f80ff);box-shadow:0 .8vh 1.8vh rgba(31,128,255,.35)}
+.tail{border-right-color:#4ba0ff;border-bottom-color:#4ba0ff}
+.btn{background:linear-gradient(120deg,#3b94ff,#1f80ff);box-shadow:0 1vh 2.4vh rgba(31,128,255,.3)}
+.btn.sec{background:var(--tint);color:var(--navy);box-shadow:none}
+.btn.danger{background:linear-gradient(120deg,#ff6b6b,#ff3434);box-shadow:0 1vh 2.4vh rgba(255,52,52,.28)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.chip.lv{background:#dff2ff;color:#16407f}
+.dock-in{box-shadow:0 2.4vh 6vh rgba(31,128,255,.22),0 .5vh 1.4vh rgba(16,42,84,.08)}
+.di.act::before{background:#1f80ff}
+.di.talk .dic{animation:talkglow2 2.6s ease-in-out infinite}
+@keyframes talkglow2{50%{box-shadow:0 1vh 3.4vh rgba(31,128,255,.65),inset 0 .25vh 0 rgba(255,255,255,.55),inset 0 -.4vh 0 rgba(0,0,0,.1)}}
+.di.talk.on .dic{background:linear-gradient(145deg,#22c55e,#16a34a);animation:ringg 1.1s infinite}
+@keyframes ringg{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}100%{box-shadow:0 0 0 3.2vh rgba(34,197,94,0)}}
+.typebar button{background:linear-gradient(135deg,#3b94ff,#1f80ff)}
+.typebar .x,.typebar .hist{background:var(--tint);color:var(--navy)}
+.typebar .hist{padding:2.2vh}
+.card{background:linear-gradient(160deg,#fff,var(--tint2))}
+/* เกมแนะแนว: คงโทนสีสดเดิม */
+.qroot .btn-accent{background:linear-gradient(120deg,#7C3AED,#FF4FA3);color:#fff;box-shadow:none}
+.qroot .btn-primary{background:#7C3AED;color:#fff;box-shadow:none}
+.qroot .btn{box-shadow:none}
+
+/* ===== ฟังก์ชันใหม่ ===== */
+.nimg{position:relative;aspect-ratio:16/9;border-radius:2.2vh;overflow:hidden;background:linear-gradient(135deg,#e3f1ff,#f4f9ff);display:grid;place-items:center;color:#9cc4f5;margin-bottom:.6vh}
+.nimg .ico{width:7vh;height:7vh}.nimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nimg.big{aspect-ratio:auto;height:36vh;margin-bottom:2vh}
+.ncard{padding:1.6vh!important}
+.fb{display:flex;align-items:center;gap:3vh;margin-top:2.4vh;padding:2.2vh 2.6vh;background:var(--tint);border-radius:3vh}
+.fb .qr{width:17vh;height:17vh;border-radius:1.6vh;background:#fff;padding:.6vh;flex:none}
+.fbtag{display:inline-block;font-size:1.9vh;font-weight:600;color:#1f80ff;background:#dff2ff;border-radius:2vh;padding:.3vh 1.3vh}
+/* ฟังเสียง */
+.n3-ears{opacity:0;transition:opacity .3s}
+body.listening .n3-ears{opacity:1}
+.n3-ears path{fill:none;stroke:#22c55e;stroke-width:3;stroke-linecap:round;animation:earw 1.1s ease-out infinite}
+.n3-ears path:nth-child(even){animation-delay:.35s}
+@keyframes earw{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:var(--dx,-4px) 0}}
+#nick[data-f=listen] .m-eye{transform:scale(1.22);animation:none}
+body.listening .n3-head{animation:n3listen 1.8s ease-in-out infinite}
+@keyframes n3listen{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-3.5deg) translateY(-1px)}}
+.bu .wv{display:none;align-items:flex-end;gap:.4vh;height:2.6vh;margin-left:.8vh}
+.bu.live .wv{display:inline-flex}
+.bu .wv b{width:.55vh;height:.8vh;border-radius:1vh;background:#fff;animation:spk .7s ease-in-out infinite}
+.bu .wv b:nth-child(2){animation-delay:.1s}.bu .wv b:nth-child(3){animation-delay:.2s}.bu .wv b:nth-child(4){animation-delay:.3s}.bu .wv b:nth-child(5){animation-delay:.4s}
+.bu.live{box-shadow:0 0 0 .7vh rgba(34,197,94,.25),0 1vh 2.6vh rgba(31,128,255,.3)}
+/* หลับ */
+.zzz{position:absolute;left:60%;top:8%;z-index:6;display:none;pointer-events:none}
+.zzz b{position:absolute;font-weight:700;color:#5aa8ff;opacity:0;animation:zz 3.4s ease-out infinite}
+.zzz b:nth-child(1){font-size:4.4vh}.zzz b:nth-child(2){font-size:5.6vh;animation-delay:1.1s}.zzz b:nth-child(3){font-size:7vh;animation-delay:2.2s}
+@keyframes zz{0%{opacity:0;transform:translate(0,4vh)}25%{opacity:.95}100%{opacity:0;transform:translate(5vh,-9vh)}}
+body.asleep .zzz{display:block}
+body.asleep .stage{filter:brightness(.92) saturate(.9)}
+body.asleep .n3-body{animation-duration:6s}
+#nick[data-f=sleep] .n3-head{animation:none;transform:rotate(7deg) translateY(3px)}
+/* นำทาง */
+.nv{display:flex;flex-direction:column;gap:1.4vh}
+.nv .map{display:block;margin:0 auto;width:100%;height:auto;max-height:35vh;background:linear-gradient(#f4f9ff,#e9f4ff);border-radius:3vh;border:.25vh solid var(--line)}
+.nv .st{display:flex;align-items:center;justify-content:space-between;gap:2vh}
+.nv .stx{font-size:3.4vh;font-weight:600;color:var(--navy)}
+.nv .stx small{display:block;font-size:2.3vh;color:var(--mut);font-weight:400}
+.nv .acts{display:flex;gap:1.4vh;flex:none}
+.nv .acts .btn{margin:0}
+.bobg{animation:walkb .5s ease-in-out infinite}
+@keyframes walkb{50%{translate:0 -5px}}
+body.navlock .dock{pointer-events:none;opacity:.5;filter:grayscale(.4)}
+body.navlock #pX{display:none}
+/* ประวัติแชต */
+.hist{display:flex;flex-direction:column;gap:1.6vh;padding-bottom:2vh}
+.hm{display:flex}.hm.user{justify-content:flex-end}
+.hb{max-width:72%;padding:1.5vh 2.4vh;border-radius:2.6vh;font-size:2.7vh;line-height:1.6;white-space:pre-line}
+.hm.user .hb{background:linear-gradient(135deg,#3b94ff,#1f80ff);color:#fff;border-bottom-right-radius:.8vh}
+.hm.nick .hb{background:#f1f6fc;color:var(--ink);border-bottom-left-radius:.8vh}
+/* ผู้ดูแลระบบ */
+#adm{position:fixed;inset:0;z-index:80;background:rgba(16,42,84,.55);backdrop-filter:blur(10px);display:grid;place-items:center}
+.admc{background:#fff;border-radius:4vh;padding:3.4vh 4vw;box-shadow:0 3vh 9vh rgba(0,0,0,.35);min-width:44vh;text-align:center}
+.admh{font-size:3.6vh;font-weight:700;color:var(--navy);margin-bottom:1.6vh}.admh small{display:block;font-size:2.1vh;color:var(--mut);font-weight:400}
+.pdots{display:flex;gap:1.4vh;justify-content:center;min-height:3.6vh;margin-bottom:1.4vh}.pdots i{width:2.2vh;height:2.2vh;border-radius:50%;background:#1f80ff}
+.ppad{display:grid;grid-template-columns:repeat(3,10.5vh);gap:1.4vh;justify-content:center;margin:1.4vh 0}
+.ppad button{height:9.4vh;border:0;border-radius:2.6vh;background:var(--tint);color:var(--navy);font:inherit;font-size:3.8vh;font-weight:600;cursor:pointer}
+.ppad button:active{background:#bfdcff}.ppad .ok{background:#1f80ff;color:#fff;font-size:2.8vh}
+.pmsg{min-height:3vh;font-size:2.3vh;color:#ff3434;margin-bottom:1vh}
+.ctlgrid{display:flex;gap:6vw;align-items:center;justify-content:center;margin:1.4vh 0 2.4vh;text-align:left}
+.dpad{display:grid;grid-template-columns:repeat(3,13vh);grid-template-rows:repeat(3,13vh);gap:1.2vh}
+.dpad button{border:0;border-radius:3vh;background:var(--tint);color:var(--navy);font-size:5vh;cursor:pointer;touch-action:none}
+.dpad button:active,.dpad button.on{background:#1f80ff;color:#fff}
+.dpad [data-mv=fwd]{grid-area:1/2}.dpad [data-mv=left]{grid-area:2/1}.dpad [data-mv=right]{grid-area:2/3}.dpad [data-mv=back]{grid-area:3/2}
+.dpad .stop{grid-area:2/2;background:linear-gradient(135deg,#ff6b6b,#ff3434);color:#fff;font-size:2.8vh;font-weight:700;touch-action:manipulation}
+.opts{display:flex;flex-direction:column;gap:1.2vh;min-width:34vh}
+.opts .lbl{font-size:2.1vh;color:var(--mut);margin-top:.6vh}
+.seg{display:flex;gap:.8vh}.seg button{flex:1;height:6vh;border:0;border-radius:2vh;background:var(--tint);font:inherit;font-size:2.4vh;color:var(--navy);cursor:pointer}.seg button.on{background:#1f80ff;color:#fff}
+.emo{display:flex;flex-wrap:wrap;gap:.8vh}.emo button{border:0;border-radius:2vh;background:var(--tint);padding:.9vh 1.6vh;font:inherit;font-size:2.2vh;color:var(--navy);cursor:pointer}
+.opts .btn{margin:0}
+.admfoot{display:flex;align-items:center;justify-content:space-between;gap:3vh;color:var(--mut);font-size:2.2vh}
+.admfoot .btn{margin:0}
+
+.ver::after{content:' · css v13'}
 
 </style>
 
@@ -451,18 +565,18 @@ body.pan .hero{visibility:hidden}
 <filter id="n3B1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
 <filter id="n3B3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
 <filter id="mgGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path class="ac" d="M12 18v3M9 21h6"/></symbol><symbol id="i-programs" viewBox="0 0 24 24"><path d="M3 9 12 4.5 21 9l-9 4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/><path class="ac" d="M21 9v5.5"/></symbol><symbol id="i-admission" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="ac" d="M8.5 13h7M8.5 16.5h4.5"/></symbol><symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/><path d="M10 20.5h4"/><path class="ac" d="M12 7.5v3.5"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M7.5 15l1 4.5h2.2"/><path class="ac" d="M18.5 9.5a4 4 0 0 1 0 5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="ac" cx="12" cy="10" r="2.4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V16.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path class="ac" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="m16 9.5 5 5M21 9.5l-5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path class="ac" d="m18 6-12 12"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path class="ac" d="m21 3-6.5 18-4-7.5L3 9.5z"/></symbol><symbol id="i-certificate" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 8.5h9M7.5 11.5h5"/><path class="ac" d="M15.5 16 14.5 21l2-1.2 2 1.2-1-5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="ac" d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.6"/></symbol><symbol id="i-contact" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.5 4-2 1.3a10 10 0 0 0 5.4 5.4l1.3-2 4 1.5v2.7a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/><path class="ac" d="M14.5 4.5a5 5 0 0 1 5 5"/></symbol></svg>
-<div class="ver">UI v11 · 10 ธ.ค. 2569</div>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path class="ac" d="M12 18v3M9 21h6"/></symbol><symbol id="i-programs" viewBox="0 0 24 24"><path d="M3 9 12 4.5 21 9l-9 4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/><path class="ac" d="M21 9v5.5"/></symbol><symbol id="i-admission" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="ac" d="M8.5 13h7M8.5 16.5h4.5"/></symbol><symbol id="i-opportunities" viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/><path d="M10 20.5h4"/><path class="ac" d="M12 7.5v3.5"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M7.5 15l1 4.5h2.2"/><path class="ac" d="M18.5 9.5a4 4 0 0 1 0 5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="ac" cx="12" cy="10" r="2.4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V16.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path class="ac" d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="ac" d="m16 9.5 5 5M21 9.5l-5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path class="ac" d="m18 6-12 12"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path class="ac" d="M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path class="ac" d="m21 3-6.5 18-4-7.5L3 9.5z"/></symbol><symbol id="i-certificate" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 8.5h9M7.5 11.5h5"/><path class="ac" d="M15.5 16 14.5 21l2-1.2 2 1.2-1-5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="ac" d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01" stroke-width="2.6"/></symbol><symbol id="i-contact" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.5 4-2 1.3a10 10 0 0 0 5.4 5.4l1.3-2 4 1.5v2.7a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/><path class="ac" d="M14.5 4.5a5 5 0 0 1 5 5"/></symbol></svg>
+<div class="ver">UI v13 · 11 ธ.ค. 2569</div>
 <div class="bg"><i class="cf " style="--x:4%;--y:18%;--c:#FF4FA3;--s:1.7vh;--d:0s"></i><i class="cf sq" style="--x:9%;--y:62%;--c:#FFB800;--s:1.3vh;--d:-1s"></i><i class="cf tri" style="--x:15%;--y:86%;--c:#19C37D;--s:1.9vh;--d:-2s"></i><i class="cf sq" style="--x:93%;--y:22%;--c:#22A7F0;--s:1.6vh;--d:-3s"></i><i class="cf " style="--x:88%;--y:58%;--c:#FF4FA3;--s:1.2vh;--d:-4s"></i><i class="cf tri" style="--x:96%;--y:80%;--c:#7C3AED;--s:1.8vh;--d:-5s"></i><i class="cf " style="--x:22%;--y:8%;--c:#7C3AED;--s:1.2vh;--d:-2s"></i><i class="cf tri" style="--x:74%;--y:7%;--c:#FFB800;--s:1.6vh;--d:-1s"></i><i class="cf sq" style="--x:30%;--y:90%;--c:#22A7F0;--s:1.4vh;--d:-3s"></i><i class="cf " style="--x:66%;--y:92%;--c:#19C37D;--s:1.2vh;--d:-4s"></i></div>
 <main class="stage" id="stage">
-<div class="brandpill"><span class="bdot">N</span>NICC Smart Guild</div>
+<div class="brandpill"><span class="bdot"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5 4 8.6l12 5.2 12-5.2z"/><path d="M9 11.4V14"/><rect x="6.5" y="13.2" width="19" height="13.5" rx="6.2"/><circle cx="12.4" cy="19.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="19.6" cy="19.6" r="1.3" fill="currentColor" stroke="none"/><path d="M13.4 22.9q2.6 1.7 5.2 0"/></svg></span>NICC Smart Guild</div>
 <div class="top"><span class="clock" id="clock"></span><i class="sep"></i><button type="button" id="mute" aria-label="เปิดปิดเสียง"><svg class="ico"><use href="#i-volume"/></svg></button></div>
 <div class="hero">
 <div class="bubbles">
-<div class="bu" id="bu" hidden><span class="ic"><svg class="ico"><use href="#i-mic"/></svg></span><span id="buT"></span></div>
+<div class="bu" id="bu" hidden><span class="ic"><svg class="ico"><use href="#i-mic"/></svg></span><span id="buT"></span><span class="wv"><b></b><b></b><b></b><b></b><b></b></span></div>
         <div class="bnw" id="bnw" hidden><div class="who"><i></i><span id="whoT">น้องนิก</span><span class="spk"><b></b><b></b><b></b></span></div><div class="bn" id="bn"></div><i class="tail"></i></div>
 </div>
-<div class="nickwrap"><div class="disc"></div>
+<div class="nickwrap"><div class="disc"></div><div class="zzz"><b>z</b><b>z</b><b>Z</b></div>
 <div class="nk3d"><svg id="nick" data-f="normal" viewBox="-8 0 222 236" role="img" aria-label="น้องนิก" xmlns="http://www.w3.org/2000/svg">
 <ellipse cx="100" cy="229" rx="50" ry="6.5" fill="#2B4FD0" opacity=".3" filter="url(#n3B3)"/>
 <g class="n3-legs">
@@ -489,7 +603,7 @@ body.pan .hero{visibility:hidden}
 <circle cx="185" cy="136" r="11.5" fill="url(#n3Blue)"/><circle cx="193" cy="132" r="4.8" fill="url(#n3Blue)"/><ellipse cx="182" cy="131" rx="4.4" ry="2.7" fill="#fff" opacity=".55" filter="url(#n3B1)"/>
 <path d="M198 114 l5 -5 M202 128 h6 M199 142 l5 5" stroke="url(#n3Gold)" stroke-width="3" stroke-linecap="round" fill="none"/>
 </g>
-<g class="n3-head">
+<g class="n3-head"><g class="n3-ears"><path d="M4 84Q-1 95 4 106" style="--dx:-4px"/><path d="M-2 80Q-8 95 -2 110" style="--dx:-5px"/><path d="M196 84Q201 95 196 106" style="--dx:4px"/><path d="M202 80Q208 95 202 110" style="--dx:5px"/></g>
 <rect x="9" y="72" width="22" height="46" rx="11" fill="url(#n3Cup)" stroke="url(#n3Gold)" stroke-width="2.4"/><rect x="13" y="78" width="7" height="34" rx="3.5" fill="#fff" opacity=".35"/>
 <rect x="169" y="72" width="22" height="46" rx="11" fill="url(#n3Cup)" stroke="url(#n3Gold)" stroke-width="2.4"/><rect x="180" y="78" width="7" height="34" rx="3.5" fill="#fff" opacity=".3"/>
 <rect x="22" y="34" width="156" height="116" rx="48" fill="url(#n3Head)" stroke="#8EA7DF" stroke-opacity=".55" stroke-width="1.6"/>
@@ -524,26 +638,27 @@ body.pan .hero{visibility:hidden}
     </section>
 </main>
 <nav class="dock" aria-label="เมนู"><div class="dock-in">
-<button type="button" class="di talk" id="talk" style="--a:#7C3AED;--b:#FF4FA3"><span class="dic"><svg class="ico"><use href="#i-mic"/></svg></span><span class="dl">คุยกับน้อง</span></button>
-<button type="button" class="di" data-p="programs" style="--a:#2563EB;--b:#38BDF8"><span class="dic"><svg class="ico"><use href="#i-programs"/></svg></span><span class="dl">หลักสูตร</span></button>
-<button type="button" class="di" data-p="admission" style="--a:#10B981;--b:#5DE5B3"><span class="dic"><svg class="ico"><use href="#i-admission"/></svg></span><span class="dl">สมัครเรียน</span></button>
-<button type="button" class="di" data-p="career" style="--a:#F59E0B;--b:#FFD23F"><span class="dic"><svg class="ico"><use href="#i-opportunities"/></svg></span><span class="dl">แนะแนว</span></button>
-<button type="button" class="di" data-p="news" style="--a:#FF4FA3;--b:#FF7A59"><span class="dic"><svg class="ico"><use href="#i-news"/></svg></span><span class="dl">ข่าวสาร</span></button>
-<button type="button" class="di" data-p="contact" style="--a:#06B6D4;--b:#3B82F6"><span class="dic"><svg class="ico"><use href="#i-contact"/></svg></span><span class="dl">ติดต่อ</span></button>
-<button type="button" class="di" id="goBtn" style="--a:#8B5CF6;--b:#6366F1"><span class="dic"><svg class="ico"><use href="#i-map"/></svg></span><span class="dl">พาไป</span></button>
-<button type="button" class="di" id="typeBtn" style="--a:#84CC16;--b:#22C55E"><span class="dic"><svg class="ico"><use href="#i-chat"/></svg></span><span class="dl">พิมพ์</span></button>
+<button type="button" class="di talk" id="talk" style="--a:#3b94ff;--b:#0b5fd6"><span class="dic"><svg class="ico"><use href="#i-mic"/></svg></span><span class="dl">คุยกับน้อง</span></button>
+<button type="button" class="di" data-p="programs" style="--a:#5aa8ff;--b:#1f80ff"><span class="dic"><svg class="ico"><use href="#i-programs"/></svg></span><span class="dl">หลักสูตร</span></button>
+<button type="button" class="di" data-p="admission" style="--a:#3b94ff;--b:#1569e0"><span class="dic"><svg class="ico"><use href="#i-admission"/></svg></span><span class="dl">สมัครเรียน</span></button>
+<button type="button" class="di" data-p="career" style="--a:#6db3ff;--b:#1f80ff"><span class="dic"><svg class="ico"><use href="#i-opportunities"/></svg></span><span class="dl">แนะแนว</span></button>
+<button type="button" class="di" data-p="news" style="--a:#4da3ff;--b:#1560d8"><span class="dic"><svg class="ico"><use href="#i-news"/></svg></span><span class="dl">ข่าวสาร</span></button>
+<button type="button" class="di" data-p="contact" style="--a:#5aa8ff;--b:#2275f0"><span class="dic"><svg class="ico"><use href="#i-contact"/></svg></span><span class="dl">ติดต่อ</span></button>
+<button type="button" class="di" id="goBtn" style="--a:#3b94ff;--b:#1f80ff"><span class="dic"><svg class="ico"><use href="#i-map"/></svg></span><span class="dl">พาไป</span></button>
+<button type="button" class="di" id="typeBtn" style="--a:#6db3ff;--b:#1b6fe8"><span class="dic"><svg class="ico"><use href="#i-chat"/></svg></span><span class="dl">พิมพ์</span></button>
 </div></nav>
+<div id="adm" hidden></div>
 <div class="typebar" id="typebar" hidden>
   <button class="x" type="button" id="typeX" aria-label="ปิด"><svg class="ico"><use href="#i-close"/></svg></button>
   <input id="typeIn" type="text" placeholder="พิมพ์คำถามที่นี่…" autocomplete="off">
-  <button type="button" id="typeGo" aria-label="ส่ง"><svg class="ico"><use href="#i-send"/></svg></button>
+  <button class="hist" type="button" id="histBtn" aria-label="ประวัติการคุย"><svg class="ico"><use href="#i-history"/></svg></button><button type="button" id="typeGo" aria-label="ส่ง"><svg class="ico"><use href="#i-send"/></svg></button>
 </div>
 <div class="rooms" id="rooms" hidden><div>
   <h2>ให้น้องพาไปที่ไหนดี</h2>
   <div class="row">
-    <button type="button" data-room="registrar" style="--g1:#22A7F0;--g2:#7C3AED" data-name="ห้องทะเบียน"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>ทะเบียน</button>
-    <button type="button" data-room="finance" style="--g1:#19C37D;--g2:#22A7F0" data-name="ห้องการเงิน"><span class="ic"><svg class="ico"><use href="#i-certificate"/></svg></span>การเงิน</button>
-    <button type="button" data-room="activity" style="--g1:#FFB800;--g2:#FF4FA3" data-name="ห้องกิจกรรม"><span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span>กิจกรรม</button>
+    <button type="button" data-room="registrar" style="--g1:#3b94ff;--g2:#1f80ff" data-name="ห้องทะเบียน"><span class="ic"><svg class="ico"><use href="#i-admission"/></svg></span>ทะเบียน</button>
+    <button type="button" data-room="finance" style="--g1:#2bb6ff;--g2:#1f80ff" data-name="ห้องการเงิน"><span class="ic"><svg class="ico"><use href="#i-certificate"/></svg></span>การเงิน</button>
+    <button type="button" data-room="activity" style="--g1:#6aa8ff;--g2:#3b6fe0" data-name="ห้องกิจกรรม"><span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span>กิจกรรม</button>
   </div>
   <button class="close" type="button" id="roomsX">ยกเลิก</button>
 </div></div>
@@ -555,11 +670,11 @@ body.pan .hero{visibility:hidden}
   if (getComputedStyle(document.documentElement).getPropertyValue('--navy')) b.remove();
   else b.textContent = 'ไม่พบไฟล์ styles.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
 })();
-console.log('NICC Robot UI v11');
+console.log('NICC Robot UI v13');
 /* ===== ตั้งค่า ===== */
 const GAS = 'https://script.google.com/macros/s/AKfycbwg8wCAuusSyHotm3-QYCLZvxX8R-E0R2H0t2P7w7uG2Pjw1JTxFOxigtsAGWAP4Ho/exec';                       // Google Apps Script Web App (askAI / getBootstrap)
 const ROBOT_API = 'http://192.168.1.45';     // ที่อยู่ตัวควบคุมหุ่น — เปลี่ยนให้ตรงของจริง
-const IDLE_MS = 90000;                       // ไม่มีใครแตะนานเท่านี้ -> น้องนิกหลับ
+const IDLE_MS = 60000;                       // ไม่มีใครแตะนานเท่านี้ -> น้องนิกหลับ
 
 const $ = s => document.querySelector(s);
 /* โทนสี: ค่าเริ่มต้น = ฟ้า/น้ำเงินกรม/เทาขาว ; ?theme=ai = ม่วง-น้ำเงิน-เข้ม (จำไว้ในเครื่อง) */
@@ -574,7 +689,11 @@ let sid = 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
 let hist = [], muted = false, speaking = false, busy = false, listening = false, asleep = false, rec = null, typer = null, spT = null, lastAct = Date.now(), cur = 0;
 
 const emo = t => { try { fetch(ROBOT_API + '/emotion?type=' + t, { mode: 'no-cors' }).catch(() => {}); } catch (e) {} };
-const setFace = f => { nick.dataset.f = f; };
+const setFace = f => {
+  const prev = nick.dataset.f; nick.dataset.f = f;
+  if (f === 'listen') { mouth.setAttribute('d', 'M96 113 Q100 121 104 113 Q100 109 96 113Z'); mouth.setAttribute('fill', 'none'); }
+  else if (prev === 'listen') drawMouth(0);
+};
 const touch = () => { lastAct = Date.now(); };
 const post = (action, args) => fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, args }) }).then(r => r.json());
 
@@ -622,8 +741,8 @@ const showUser = (t, interim) => { bu.hidden = false; buT.textContent = t; bu.cl
 
 /* ----- ถาม AI ----- */
 async function ask(q) {
-  q = (q || '').trim(); if (!q || busy) return;
-  touch(); stopSay(); closePanel(); busy = true; showUser(q);
+  q = (q || '').trim(); if (!q || busy || navLocked()) return;
+  touch(); stopSay(); closePanel(); busy = true; showUser(q); chatLog.push({ role: 'user', text: q });
   bnw.hidden = false; bnw.classList.add('dots'); bn.textContent = ''; setFace('think'); whoT.textContent = 'น้องนิก · กำลังคิด';
   let ans, ok = false;
   try {
@@ -631,25 +750,26 @@ async function ask(q) {
     ans = ok ? res.answer : 'ขออภัยครับ ตอนนี้ระบบตอบคำถามขัดข้อง ลองถามใหม่อีกครั้งนะครับ';
   } catch (e) { ans = 'ตอนนี้ผมเชื่อมต่อข้อมูลไม่ได้ครับ ลองใหม่อีกครั้งนะครับ'; }
   if (ok) { hist.push({ role: 'user', text: q }, { role: 'model', text: ans }); hist = hist.slice(-6); }
-  busy = false; say(ans, { emo: ok ? 'happy' : 'sad', face: ok ? 'joy' : 'normal' });
+  chatLog.push({ role: 'nick', text: ans }); busy = false; say(ans, { emo: ok ? 'happy' : 'sad', face: ok ? 'joy' : 'normal' });
 }
 
 /* ----- ไมค์ (พูดสั่งงาน) ----- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function listen() {
+  if (navLocked()) return;
   touch();
   if (listening) { rec && rec.stop(); return; }
   if (!SR) { say('ไมค์ยังไม่พร้อมครับ พิมพ์คำถามแทนได้เลยนะครับ', { face: 'normal' }); openType(); return; }
   stopSay(); closePanel(); let fin = '';
   rec = new SR(); rec.lang = 'th-TH'; rec.interimResults = true; rec.continuous = false;
-  rec.onstart = () => { listening = true; talkBtn.classList.add('on'); document.body.classList.add('listening'); showUser('กำลังฟังอยู่ครับ…', true); bnw.hidden = true; setFace('think'); emo('wow'); };
+  rec.onstart = () => { listening = true; talkBtn.classList.add('on'); document.body.classList.add('listening'); showUser('กำลังฟังอยู่ครับ…', true); bnw.hidden = true; setFace('listen'); emo('wow'); bu.classList.add('live'); talkLbl.textContent = 'กำลังฟัง…'; };
   rec.onresult = e => {
     let t = ''; for (const r of e.results) { t += r[0].transcript; if (r.isFinal) fin = t; }
     showUser(t, !e.results[e.results.length - 1].isFinal);
   };
   rec.onerror = () => {};
   rec.onend = () => {
-    listening = false; talkBtn.classList.remove('on'); document.body.classList.remove('listening');
+    listening = false; talkBtn.classList.remove('on'); document.body.classList.remove('listening'); bu.classList.remove('live'); talkLbl.textContent = 'คุยกับน้อง'; if (nick.dataset.f === 'listen') setFace('normal');
     if (fin) ask(fin); else { bu.hidden = true; say('ผมไม่ได้ยินเลยครับ ลองพูดอีกครั้งนะครับ', { face: 'normal' }); }
   };
   try { rec.start(); } catch (e) {}
@@ -1455,18 +1575,20 @@ function loadData() {
 loadData().catch(() => {});
 const fmtD = x => { const d = new Date(x); return isNaN(d) ? esc(x || '') : d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }); };
 const split = s => String(s || '').split(/[,\n;、]+/).map(x => x.trim()).filter(Boolean);
-const TITLES = { programs: 'หลักสูตร', admission: 'สมัครเรียน', career: 'แนะแนวอาชีพ', news: 'ข่าวสาร', contact: 'ติดต่อเรา' };
+const TITLES = { programs: 'หลักสูตร', admission: 'สมัครเรียน', career: 'แนะแนวอาชีพ', news: 'ข่าวสาร', contact: 'ติดต่อเรา', history: 'ประวัติการคุย' };
 const askBtn = (q, label) => '<button class="btn" data-ask="' + esc(q) + '">' + esc(label || 'ให้น้องช่วยอธิบาย') + '</button>';
 const P = $('#panel'), PB = $('#pB');
 
-function closePanel() { if (P.hidden) return; try { questClearTimers(); } catch (e) {} state.page = ''; P.hidden = true; document.body.classList.remove('pan'); pKind = ''; document.querySelectorAll('.dock .act').forEach(b => b.classList.remove('act')); }
+function closePanel() { if (P.hidden || NAV.active) return; try { questClearTimers(); } catch (e) {} state.page = ''; P.hidden = true; document.body.classList.remove('pan'); pKind = ''; document.querySelectorAll('.dock .act').forEach(b => b.classList.remove('act')); }
 function openPanel(kind) {
+  if (navLocked()) return;
   touch(); stopSay(); bnw.hidden = true; bu.hidden = true; try { questClearTimers(); } catch (e) {} state.page = ''; pKind = kind;
   document.querySelectorAll('.dock [data-p]').forEach(b => b.classList.toggle('act', b.dataset.p === kind));
   $('#pT').textContent = TITLES[kind];
   if (!$('#pN').firstChild) { const c = nick.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.setAttribute('class', 'pn'); $('#pN').appendChild(c); }
   P.hidden = false; document.body.classList.add('pan'); emo('happy');
   PB.innerHTML = '<div class="empty">กำลังโหลดข้อมูล…</div>';
+  if (kind === 'history') { V.history(); return; }
   loadData().then(() => V[kind](), () => { PB.innerHTML = '<div class="empty">ตอนนี้ยังเชื่อมต่อข้อมูลไม่ได้ครับ<br><button class="btn" data-retry="1">ลองอีกครั้ง</button></div>'; });
 }
 const V = {
@@ -1474,16 +1596,16 @@ const V = {
     const ps = DATA.programs || [], ds = DATA.departments || [];
     if (id) {
       const p = ps.find(x => x.id === id); if (!p) return V.programs();
-      PB.innerHTML = '<div class="det"><button class="btn sec" data-back="1" style="margin:0 0 2vh">← กลับ</button><div class="row"><span class="chip lv">' + esc(p.level) + '</span> <span class="lbl">ปีการศึกษา ' + esc(p.academic_year) + '</span></div><h3>' + esc(p.name) + '</h3>' + esc(p.description) +
+      PB.innerHTML = '<div class="det"><button class="btn sec" data-back="1" style="margin:0 0 2vh">← กลับ</button>' + nimg(p.image_url, 1) + '<div class="row"><span class="chip lv">' + esc(p.level) + '</span> <span class="lbl">ปีการศึกษา ' + esc(p.academic_year) + '</span></div><h3>' + esc(p.name) + '</h3>' + esc(p.description) +
         (p.career_paths ? '<h3>อาชีพที่ทำได้</h3><div class="chips">' + split(p.career_paths).map(c => '<span class="chip">' + esc(c) + '</span>').join('') + '</div>' : '') + askBtn('ช่วยอธิบายสาขา ' + p.name + ' ให้หน่อย') + '</div>'; return;
     }
     const list = dep ? ps.filter(p => p.department_id === dep) : ps;
     PB.innerHTML = '<div class="chips"><button class="chip' + (dep ? '' : ' on') + '" data-dep="">ทั้งหมด</button>' + ds.map(d => '<button class="chip' + (dep === d.id ? ' on' : '') + '" data-dep="' + esc(d.id) + '">' + esc(d.name || d.title || d.id) + '</button>').join('') + '</div>' +
-      (list.length ? '<div class="grid3">' + list.map(p => '<button class="card" data-prog="' + esc(p.id) + '"><div class="row"><span class="chip lv">' + esc(p.level) + '</span></div><b>' + esc(p.name) + '</b><small>' + esc(p.description) + '</small></button>').join('') + '</div>' : '<div class="empty">ยังไม่มีข้อมูลหลักสูตร</div>');
+      (list.length ? '<div class="grid3">' + list.map(p => '<button class="card ncard" data-prog="' + esc(p.id) + '">' + nimg(p.image_url) + '<div class="row"><span class="chip lv">' + esc(p.level) + '</span></div><b>' + esc(p.name) + '</b><small>' + esc(p.description) + '</small></button>').join('') + '</div>' : '<div class="empty">ยังไม่มีข้อมูลหลักสูตร</div>');
   },
   admission() {
     const rs = DATA.admissions || [], ds = DATA.admissionDocs || [], lv = [...new Set(ds.map(d => d.level))];
-    PB.innerHTML = (rs.length ? '<div class="grid3">' + rs.map(r => '<div class="card" style="cursor:default"><div class="row"><span class="chip lv">' + esc(r.level) + '</span></div><b>' + esc(r.title) + '</b><small style="-webkit-line-clamp:5">เปิดรับ ' + fmtD(r.start_date) + ' – ' + fmtD(r.end_date) + '<br>' + esc(r.requirements) + '</small></div>').join('') + '</div>' : '<div class="empty">ตอนนี้ยังไม่มีรอบรับสมัครที่เปิดอยู่ครับ</div>') +
+    PB.innerHTML = (rs.length ? '<div class="grid3">' + rs.map(r => '<div class="card ncard" style="cursor:default">' + nimg(r.image_url) + '<div class="row"><span class="chip lv">' + esc(r.level) + '</span></div><b>' + esc(r.title) + '</b><small style="-webkit-line-clamp:5">เปิดรับ ' + fmtD(r.start_date) + ' – ' + fmtD(r.end_date) + '<br>' + esc(r.requirements) + '</small></div>').join('') + '</div>' : '<div class="empty">ตอนนี้ยังไม่มีรอบรับสมัครที่เปิดอยู่ครับ</div>') +
       (lv.length ? '<div class="det"><h3>เอกสารที่ต้องเตรียม</h3>' + lv.map(l => '<div class="kv"><b>' + esc(l) + '</b><br>' + ds.filter(d => d.level === l).map(d => '✓ ' + esc(d.item)).join('<br>') + '</div>').join('') + '</div>' : '') + askBtn('สมัครเรียนต้องทำอย่างไร', 'ให้น้องอธิบายขั้นตอนสมัคร');
   },
   news(id) {
@@ -1509,6 +1631,8 @@ PB.onclick = e => {
   if (t.dataset.open) return openPanel(t.dataset.open);
   const d = t.dataset;
   if (d.ask) return ask(d.ask);
+  if (d.clearhist) { chatLog.length = 0; hist = []; return V.history(); }
+  if (d.nav) return navAct(d.nav);
   if (d.retry) return openPanel(pKind);
   if (d.back) return V[pKind]();
   if ('dep' in d) return V.programs(d.dep);
@@ -1524,27 +1648,40 @@ PB.onclick = e => {
 $('#pX').onclick = closePanel;
 
 /* ----- พิมพ์ / เลือกห้อง ----- */
-function openType() { $('#typebar').hidden = false; $('#typeIn').focus(); }
+function openType() {
+  if (navLocked()) return; $('#typebar').hidden = false; $('#typeIn').focus(); }
 function closeType() { $('#typebar').hidden = true; $('#typeIn').value = ''; }
 function sendType() { const v = $('#typeIn').value; closeType(); ask(v); }
 function go(room, name) {
-  $('#rooms').hidden = true; touch();
-  try { fetch(ROBOT_API + '/navigate?to=' + encodeURIComponent(room), { mode: 'no-cors' }).catch(() => {}); } catch (e) {}
-  say('ได้เลยครับ ตามผมมาที่' + name + 'ได้เลยนะครับ', { emo: 'love' });
+  $('#rooms').hidden = true; touch(); startNav(room, name);
 }
 
-/* ----- หลับ / ตื่น ----- */
+/* ----- หลับ / ตื่น (แตะจอ หรือมีคนเข้าใกล้เซนเซอร์ของหุ่น) ----- */
+function goSleep() {
+  asleep = true; closePanel(); setFace('sleep'); bnw.hidden = true; bu.hidden = true; document.body.classList.add('dim', 'asleep'); emo('sleep');
+  if (CLEAR_HISTORY_ON_SLEEP) { chatLog.length = 0; hist = []; }
+}
+function wake(msg) {
+  if (!asleep) return;
+  asleep = false; document.body.classList.remove('dim', 'asleep'); setFace('normal'); touch();
+  say(msg || 'สวัสดีครับ! มีอะไรให้ช่วยไหมครับ', { emo: 'happy' });
+}
 setInterval(() => {
-  if (!asleep && !busy && !speaking && !listening && Date.now() - lastAct > IDLE_MS) {
-    asleep = true; closePanel(); setFace('sleep'); bnw.hidden = true; bu.hidden = true; document.body.classList.add('dim'); emo('sleep');
-  }
+  if (navLocked() || ADM.open) { touch(); return; }
+  if (!asleep && !busy && !speaking && !listening && Date.now() - lastAct > IDLE_MS) goSleep();
 }, 5000);
 addEventListener('pointerdown', e => {
-  if (asleep) {
-    e.stopPropagation(); e.preventDefault(); asleep = false; document.body.classList.remove('dim'); setFace('normal'); touch();
-    say('สวัสดีครับ! มีอะไรให้ช่วยไหมครับ', { emo: 'happy' });
-  } else touch();
+  if (asleep) { e.stopPropagation(); e.preventDefault(); wake(); }
+  else touch();
 }, true);
+// ตอนหลับ: ถามหุ่นทุก 2 วินาทีว่ามีคนยืนอยู่ในระยะเซนเซอร์ไหม (ESP32 ส่งฟิลด์ presence ใน GET /)
+setInterval(async () => {
+  if (!asleep) return;
+  try {
+    const r = await fetch(ROBOT_API + '/', { cache: 'no-store' }); const j = await r.json();
+    if (j.presence === true || (j.presence === undefined && j.emotion && j.emotion !== 'sleep')) wake('สวัสดีครับ ยินดีต้อนรับครับ มีอะไรให้ช่วยไหมครับ');
+  } catch (e) { /* หุ่นไม่ตอบ: ข้าม */ }
+}, 2000);
 
 /* ----- ผูกปุ่ม ----- */
 talkBtn.onclick = listen;
@@ -1558,7 +1695,7 @@ $('#mute').onclick = () => {
   muted = !muted; stopSay();
   $('#mute').innerHTML = '<svg class="ico"><use href="#' + (muted ? 'i-mute' : 'i-volume') + '"/></svg>';
 };
-nick.onclick = () => { if (!busy) say(speaking ? 'ว่าไงครับ' : 'สวัสดีครับ มีอะไรให้ช่วยไหมครับ', { emo: 'happy' }); };
+nick.onclick = () => { if (!busy && !navLocked()) say(speaking ? 'ว่าไงครับ' : 'สวัสดีครับ มีอะไรให้ช่วยไหมครับ', { emo: 'happy' }); };
 
 /* เริ่มต้น: ทักทาย */
 setTimeout(() => say('สวัสดีครับ ผมน้องนิก ผู้ช่วยของวิทยาลัยการอาชีพนครศรีธรรมราช กดเมนูด้านล่าง หรือคุยกับผมได้เลยครับ', { emo: 'happy' }), 700);
@@ -1579,6 +1716,193 @@ setTimeout(() => say('สวัสดีครับ ผมน้องนิก
     w.style.transform = 'rotateX(' + cx.toFixed(2) + 'deg) rotateY(' + cy.toFixed(2) + 'deg)';
     requestAnimationFrame(loop);
   })(0);
+})();
+
+
+/* ============================================================
+ * v13: ฟังเสียง / รูปหลักสูตร-สมัครเรียน-ข่าว+Facebook / นำทางบนแผนที่ / ประวัติแชต / หลับ-ตื่นด้วยเซนเซอร์ / โหมดผู้ดูแล
+ * ============================================================ */
+const CLEAR_HISTORY_ON_SLEEP = true;      // ล้างประวัติแชตตอนน้องหลับ (กันคนถัดไปเห็นบทสนทนาของคนก่อน)
+const NAV_SECONDS = 16;                   // เวลาที่น้องเดินจากจุดเริ่มต้นไปถึงห้อง (วินาที)
+const chatLog = [];
+const talkLbl = talkBtn.querySelector('.dl');
+const NAV = { active: false, state: '', room: '', name: '', p: 0, dir: 1, raf: 0, last: 0, path: null, len: 0 };
+const ADM = { open: false, token: '', speed: 2, hold: 0, last: 0, free: false };
+function navLocked() { return NAV.active; }
+function speakOnly(t) {
+  if (muted) return;
+  try { const v = speechSynthesis.getVoices().find(x => /^th/i.test(x.lang)); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'th-TH'; u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+const robotCall = (path) => { try { fetch(ROBOT_API + path, { mode: 'no-cors' }).catch(() => {}); } catch (e) {} };
+
+/* ----- รูปประกอบ (รองรับลิงก์ Google Drive) ----- */
+function nimg(u, big, ph) {
+  const s = imgSrc(u); if (!s && !ph) return '';
+  return '<div class="nimg' + (big ? ' big' : '') + '">' + icon('news', 'xl') +
+    (s ? '<img src="' + esc(s) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="' + (ph ? 'this.remove()' : 'this.parentNode.remove()') + '">' : '') + '</div>';
+}
+
+/* ----- ข่าว: รูป + อ่านต่อที่ Facebook (ปุ่ม + QR ให้สแกนด้วยมือถือ) ----- */
+V.news = function (id) {
+  const ns = DATA.news || [];
+  if (id) {
+    const n = ns.find(x => x.id === id); if (!n) return V.news();
+    const link = safeUrl(n.link_url);
+    PB.innerHTML = '<div class="det"><button class="btn sec" data-back="1" style="margin:0 0 2vh">← กลับ</button>' + nimg(n.image_url, 1, 1) +
+      '<div class="row"><span class="chip lv">' + esc(n.category) + '</span> <span class="lbl">' + fmtD(n.published_at) + '</span></div><h3>' + esc(n.title) + '</h3>' + esc(n.body || n.summary) +
+      (link ? '<div class="fb"><div><a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener" style="margin:0">อ่านเพิ่มที่ Facebook</a><div class="lbl" style="margin-top:1.2vh">หรือสแกน QR ด้วยมือถือเพื่ออ่านต่อ</div></div>' +
+        '<img class="qr" alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=' + encodeURIComponent(link) + '" onerror="this.remove()"></div>' : '') + '</div>';
+    return;
+  }
+  PB.innerHTML = ns.length ? '<div class="grid3">' + ns.slice(0, 12).map(n =>
+    '<button class="card ncard" data-news="' + esc(n.id) + '">' + nimg(n.image_url, 0, 1) + '<div class="row"><span class="chip lv">' + esc(n.category) + '</span><span class="lbl">' + fmtD(n.published_at) + '</span>' +
+    (safeUrl(n.link_url) ? '<span class="fbtag">Facebook</span>' : '') + '</div><b>' + esc(n.title) + '</b><small>' + esc(n.summary) + '</small></button>').join('') + '</div>' : '<div class="empty">ยังไม่มีข่าวสารใหม่ครับ</div>';
+};
+
+/* ----- ประวัติการคุย ----- */
+V.history = function () {
+  PB.innerHTML = chatLog.length
+    ? '<div class="hist">' + chatLog.map(m => '<div class="hm ' + m.role + '"><div class="hb">' + esc(m.text) + '</div></div>').join('') + '</div><div style="text-align:center"><button class="btn sec" data-clearhist="1">ล้างประวัติ</button></div>'
+    : '<div class="empty">ยังไม่มีบทสนทนาครับ<br>ลองถามน้องนิกดูนะครับ</div>';
+  PB.scrollTop = PB.scrollHeight;
+};
+$('#histBtn').onclick = () => { closeType(); openPanel('history'); };
+
+/* ----- นำทางบนแผนที่ (ปรับพิกัดห้อง/เส้นทางได้ตรงนี้) ----- */
+const NAV_MAP = {
+  start: [110, 440],
+  rooms: {
+    registrar: { x: 250, y: 60, w: 190, h: 120, door: [345, 180], name: 'ห้องทะเบียน' },
+    finance:   { x: 480, y: 60, w: 190, h: 120, door: [575, 180], name: 'ห้องการเงิน' },
+    activity:  { x: 710, y: 60, w: 190, h: 120, door: [805, 180], name: 'ห้องกิจกรรม' }
+  }
+};
+function navPathD(room) { const r = NAV_MAP.rooms[room], s = NAV_MAP.start; return 'M' + s[0] + ' ' + s[1] + ' V300 H' + r.door[0] + ' V' + (r.door[1] + 52); }
+function navHtml() {
+  const R = NAV_MAP.rooms, s = NAV_MAP.start;
+  const inner = nick.innerHTML.replace(/ id="[^"]*"/g, '');
+  return '<div class="nv"><svg class="map" viewBox="0 0 1000 520" aria-label="แผนที่นำทาง">' +
+    '<rect x="20" y="20" width="960" height="480" rx="30" fill="#fff" stroke="#cfe3ff" stroke-width="4"/>' +
+    '<path d="M' + s[0] + ' ' + s[1] + ' V300 H890" fill="none" stroke="#eaf4ff" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>' +
+    Object.keys(R).map(k => { const r = R[k], on = k === NAV.room;
+      return '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" rx="20" fill="' + (on ? '#dff2ff' : '#f3f6fa') + '" stroke="' + (on ? '#1f80ff' : '#d6dde8') + '" stroke-width="' + (on ? 5 : 3) + '"/>' +
+        '<text x="' + (r.x + r.w / 2) + '" y="' + (r.y + 40) + '" text-anchor="middle" font-size="30" font-weight="600" fill="' + (on ? '#16407f' : '#677184') + '" font-family="IBM Plex Sans Thai,Noto Sans Thai,sans-serif">' + r.name + '</text>'; }).join('') +
+    '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="16" fill="#1f80ff" opacity=".18"/><circle cx="' + s[0] + '" cy="' + s[1] + '" r="7" fill="#1f80ff"/>' +
+    '<text x="' + (s[0] + 28) + '" y="' + (s[1] + 8) + '" font-size="26" fill="#677184" font-family="IBM Plex Sans Thai,Noto Sans Thai,sans-serif">จุดเริ่มต้น</text>' +
+    '<path id="nvRoute" d="' + navPathD(NAV.room) + '" fill="none" stroke="#bcd9ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 20"/>' +
+    '<path id="nvDone" d="' + navPathD(NAV.room) + '" fill="none" stroke="#1f80ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999"/>' +
+    '<g id="navm"><g class="bobg"><svg x="-50" y="-120" width="100" height="108" viewBox="-8 0 222 236">' + inner + '</svg></g></g></svg>' +
+    '<div class="st"><div class="stx" id="nvTx"></div><div class="acts" id="nvBtn"></div></div></div>';
+}
+function navUi() {
+  const tx = $('#nvTx'), bt = $('#nvBtn'); if (!tx) return;
+  const cancel = '<button class="btn danger" data-nav="cancel">ยกเลิก</button>';
+  if (NAV.state === 'going') { tx.innerHTML = 'น้องนิกกำลังพาไป' + esc(NAV.name) + '…<small>ตามน้องมาได้เลยครับ</small>'; bt.innerHTML = cancel; }
+  else if (NAV.state === 'arrived') { tx.innerHTML = 'ถึง' + esc(NAV.name) + 'แล้วครับ!<small>กด “เสร็จสิ้น” เมื่อเรียบร้อย น้องจะเดินกลับที่เดิม</small>'; bt.innerHTML = '<button class="btn" data-nav="done">เสร็จสิ้น</button>' + cancel; }
+  else { tx.innerHTML = 'น้องกำลังเดินกลับจุดเดิม…<small>เกือบเสร็จแล้วครับ</small>'; bt.innerHTML = cancel; }
+}
+function navDraw() {
+  if (!NAV.path) return;
+  const pt = NAV.path.getPointAtLength(NAV.p * NAV.len), m = $('#navm'), d = $('#nvDone');
+  if (m) m.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ')');
+  if (d) d.setAttribute('stroke-dasharray', (NAV.p * NAV.len).toFixed(1) + ' 9999');
+}
+function navLoop(t) {
+  if (!NAV.active) return;
+  const dt = Math.min(0.06, (t - NAV.last) / 1000 || 0.016); NAV.last = t;
+  NAV.p = Math.max(0, Math.min(1, NAV.p + NAV.dir * dt / NAV_SECONDS));
+  navDraw();
+  if (NAV.dir > 0 && NAV.p >= 1) { NAV.state = 'arrived'; navUi(); setFace('joy'); const bob = document.querySelector('#navm .bobg'); if (bob) bob.style.animation = 'none'; speakOnly('ถึง' + NAV.name + 'แล้วครับ'); return; }
+  if (NAV.dir < 0 && NAV.p <= 0) { navExit('home'); return; }
+  NAV.raf = requestAnimationFrame(navLoop);
+}
+function startNav(room, name) {
+  const R = NAV_MAP.rooms[room]; if (!R || NAV.active) return;
+  stopSay(); bnw.hidden = true; bu.hidden = true; closeType();
+  Object.assign(NAV, { active: true, state: 'going', room, name: R.name || name, p: 0, dir: 1, last: 0 });
+  document.querySelectorAll('.dock .act').forEach(b => b.classList.remove('act'));
+  pKind = 'nav'; $('#pT').textContent = 'นำทาง · ' + NAV.name;
+  if (!$('#pN').firstChild) { const c = nick.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.setAttribute('class', 'pn'); $('#pN').appendChild(c); }
+  P.hidden = false; document.body.classList.add('pan', 'navlock');
+  PB.innerHTML = navHtml(); NAV.path = $('#nvRoute'); NAV.len = NAV.path.getTotalLength();
+  navUi(); navDraw(); emo('love'); robotCall('/navigate?to=' + encodeURIComponent(room));
+  speakOnly('ได้เลยครับ ตามผมมาที่' + NAV.name + 'ได้เลยนะครับ');
+  NAV.raf = requestAnimationFrame(navLoop);
+}
+function navAct(a) {
+  touch();
+  if (a === 'done') { NAV.state = 'returning'; NAV.dir = -1; NAV.last = 0; navUi(); robotCall('/navigate?back=1'); const bob = document.querySelector('#navm .bobg'); if (bob) bob.style.animation = ''; setFace('normal'); NAV.raf = requestAnimationFrame(navLoop); }
+  else if (a === 'cancel') { robotCall('/navigate?cancel=1'); navExit('cancel'); }
+}
+function navExit(kind) {
+  cancelAnimationFrame(NAV.raf); NAV.active = false; NAV.path = null;
+  document.body.classList.remove('navlock'); closePanel(); setFace('normal');
+  say(kind === 'home' ? 'ยินดีที่ได้ช่วยนะครับ มีอะไรให้ช่วยอีกไหมครับ' : 'ยกเลิกแล้วครับ น้องกำลังกลับจุดเดิมนะครับ', { emo: 'happy' });
+}
+
+/* ----- โหมดผู้ดูแล: กดค้างที่ป้าย "NICC Smart Guild" 3 วินาที -> ใส่รหัส (ตรวจรหัสที่ Apps Script ไม่เก็บรหัสไว้ในหน้าเว็บ) ----- */
+const adm = $('#adm');
+function admMsg(t) { const m = $('#pmsg'); if (m) m.textContent = t || ''; }
+function admOpen() {
+  if (NAV.active || ADM.open) return;
+  ADM.open = true; ADM.token = ''; ADM.last = Date.now(); touch();
+  let pin = '';
+  adm.hidden = false;
+  adm.innerHTML = '<div class="admc"><div class="admh">โหมดผู้ดูแลระบบ<small>ใส่รหัสเพื่อเข้าใช้งาน</small></div><div class="pdots" id="pdots"></div><div class="ppad">' +
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-k="' + n + '">' + n + '</button>').join('') + '<button data-k="del">ลบ</button><button data-k="0">0</button><button class="ok" data-k="ok">ตกลง</button></div><div class="pmsg" id="pmsg"></div><button class="btn sec" data-adm="out" style="margin:0">ยกเลิก</button></div>';
+  const dots = () => { $('#pdots').innerHTML = '<i></i>'.repeat(pin.length); };
+  adm.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return; ADM.last = Date.now();
+    if (b.dataset.k !== undefined) {
+      const k = b.dataset.k;
+      if (k === 'del') pin = pin.slice(0, -1);
+      else if (k === 'ok') {
+        if (pin.length < 4) { admMsg('ใส่รหัสอย่างน้อย 4 หลัก'); return; }
+        admMsg('กำลังตรวจสอบ…');
+        try {
+          const r = await post('adminLogin', [pin]); pin = ''; dots();
+          if (r && r.ok && r.data && r.data.token) { ADM.token = r.data.token; admCtl(); }
+          else admMsg((r && r.error) || 'รหัสไม่ถูกต้อง หรือถูกล็อกชั่วคราว');
+        } catch (err) { pin = ''; dots(); admMsg('เชื่อมต่อไม่ได้'); }
+        return;
+      } else if (pin.length < 8) pin += k;
+      dots(); admMsg('');
+    } else if (b.dataset.adm === 'out') admClose();
+  };
+}
+function admClose() { clearInterval(ADM.hold); ADM.hold = 0; if (ADM.token) admDrive('stop'); ADM.open = false; ADM.token = ''; adm.hidden = true; adm.innerHTML = ''; adm.onclick = null; touch(); }
+function admDrive(dir) { if (!ADM.token) return; robotCall('/drive?dir=' + dir + '&speed=' + [0, 40, 60, 85][ADM.speed] + '&token=' + encodeURIComponent(ADM.token)); }
+function admCtl() {
+  adm.innerHTML = '<div class="admc"><div class="admh">ควบคุมหุ่นยนต์<small>โหมดผู้ดูแล · ออกอัตโนมัติถ้าไม่มีการใช้งาน 5 นาที</small></div><div class="ctlgrid">' +
+    '<div class="dpad"><button data-mv="fwd">▲</button><button data-mv="left">◀</button><button class="stop" data-adm="stop">หยุด</button><button data-mv="right">▶</button><button data-mv="back">▼</button></div>' +
+    '<div class="opts"><div class="lbl">ความเร็ว</div><div class="seg" id="spd"><button data-spd="1">ช้า</button><button data-spd="2" class="on">กลาง</button><button data-spd="3">เร็ว</button></div>' +
+    '<div class="lbl">อารมณ์ / สีไฟ</div><div class="emo">' + [['normal', 'ปกติ'], ['happy', 'ยิ้ม'], ['love', 'รัก'], ['wow', 'ว้าว'], ['sad', 'เศร้า'], ['angry', 'โกรธ'], ['sleep', 'หลับ']].map(e => '<button data-emo="' + e[0] + '">' + e[1] + '</button>').join('') + '</div>' +
+    '<button class="btn sec" data-adm="home">กลับจุดเดิม</button><button class="btn sec" data-adm="free" id="admFree">ปล่อยล้อ (เข็นได้)</button></div></div>' +
+    '<div class="admfoot"><span>กดค้างเพื่อเคลื่อนที่ ปล่อยแล้วหยุดทันที</span><button class="btn danger" data-adm="out">ออกจากโหมดผู้ดูแล</button></div></div>';
+  const stopHold = () => { if (ADM.hold) { clearInterval(ADM.hold); ADM.hold = 0; admDrive('stop'); } document.querySelectorAll('.dpad .on').forEach(x => x.classList.remove('on')); };
+  adm.onpointerdown = e => {
+    const b = e.target.closest('[data-mv]'); ADM.last = Date.now(); if (!b) return;
+    try { b.setPointerCapture(e.pointerId); } catch (x) {}
+    b.classList.add('on'); admDrive(b.dataset.mv); clearInterval(ADM.hold); ADM.hold = setInterval(() => admDrive(b.dataset.mv), 200);
+  };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => adm.addEventListener(ev, e => { if (e.target.closest && e.target.closest('[data-mv]')) stopHold(); }));
+  adm.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; ADM.last = Date.now();
+    const a = b.dataset.adm;
+    if (a === 'stop') { stopHold(); admDrive('stop'); }
+    else if (a === 'out') admClose();
+    else if (a === 'home') robotCall('/navigate?back=1&token=' + encodeURIComponent(ADM.token));
+    else if (a === 'free') { ADM.free = !ADM.free; robotCall('/free?on=' + (ADM.free ? 1 : 0) + '&token=' + encodeURIComponent(ADM.token)); b.textContent = ADM.free ? 'ล็อกล้อกลับ' : 'ปล่อยล้อ (เข็นได้)'; }
+    else if (b.dataset.spd) { ADM.speed = Number(b.dataset.spd); document.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); }
+    else if (b.dataset.emo) { robotCall('/emotion?type=' + b.dataset.emo + '&token=' + encodeURIComponent(ADM.token)); }
+  };
+}
+setInterval(() => { if (ADM.open && ADM.token && Date.now() - ADM.last > 300000) admClose(); }, 10000);
+(function () {
+  const pill = document.querySelector('.brandpill'); if (!pill) return;
+  let t = 0; const clr = () => { clearTimeout(t); t = 0; };
+  pill.addEventListener('pointerdown', () => { clr(); t = setTimeout(() => { t = 0; admOpen(); }, 3000); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => pill.addEventListener(ev, clr));
 })();
 
 /* ===== Dock แบบ macOS: ไอคอนขยายตามนิ้ว/เมาส์ (ทำด้วย JS ล้วน ไม่ต้องใช้ React) ===== */
@@ -1657,6 +1981,25 @@ setTimeout(() => say('สวัสดีครับ ผมน้องนิก
   }
   const host = document.getElementById('pB');
   if (host) new MutationObserver(() => { const g = document.getElementById('qgrid'); if (g && g !== grid) attach(g); }).observe(host, { childList: true, subtree: true });
+})();
+
+/* ===== อัปเดตตัวเอง: เช็กเวอร์ชันใหม่ทุก 60 วินาที ถ้ามีและน้องว่างอยู่ จะรีโหลดให้เอง (ไม่ต้องกด Ctrl+Shift+R) ===== */
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const meta = document.querySelector('meta[name="app-version"]');
+  const mine = meta ? meta.content : '';
+  if (!mine) return;
+  async function check() {
+    try {
+      const r = await fetch(location.origin + location.pathname + '?_=' + Date.now(), { cache: 'no-store' });
+      const m = (await r.text()).match(/<meta name="app-version" content="([^"]+)"/);
+      if (!m || m[1] === mine) return;
+      const idle = Date.now() - lastAct > 20000 && !busy && !speaking && !listening;   // ไม่รีโหลดตอนกำลังคุยกับคน
+      if (!idle) return;
+      const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString());
+    } catch (e) { /* ออฟไลน์: ข้าม */ }
+  }
+  setTimeout(check, 15000); setInterval(check, 60000);
 })();
 
 </script>
