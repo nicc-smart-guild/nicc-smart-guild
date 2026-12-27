@@ -405,3 +405,5 @@ html,body,.qroot,.qroot *{font-family:"Prompt","Kanit","Noto Sans Thai",system-u
 /* ===== โทนทางเลือก: AI Application (ม่วง · น้ำเงิน · เข้ม) — เปิดด้วย ?theme=ai , ปิดด้วย ?theme=blue ===== */
 body.theme-ai{--royal:#6D28D9;--sky:#3B82F6;--navy:#312E81;--navy9:#1E1B4B;--ink:#1E1B4B;--mut:#6B6B99;--tint:#EEE9FF;--tint2:#F6F3FF;--line:#DDD6FE;--bd:#D4C8FF;--bg:#F6F4FC;--hc:109,40,217}
 body.theme-ai .bg::before{background-image:linear-gradient(rgba(49,46,129,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(49,46,129,.055) 1px,transparent 1px)}
+
+
