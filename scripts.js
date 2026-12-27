@@ -1,9 +1,9 @@
-/* ตรวจว่าไฟล์ครบ: ถ้า styles.css ไม่ถูกโหลด จะขึ้นข้อความบอกแทนหน้าพัง */
+/* ตรวจว่าไฟล์ครบ: ถ้า style.css ไม่ถูกโหลด จะขึ้นข้อความบอกแทนหน้าพัง */
 (function () {
   var b = document.getElementById('boot');
   if (!b) return;
   if (getComputedStyle(document.documentElement).getPropertyValue('--navy')) b.remove();
-  else b.textContent = 'ไม่พบไฟล์ styles.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
+  else b.textContent = 'ไม่พบไฟล์ style.css — ตรวจชื่อไฟล์ใน GitHub ให้ตรงกับที่ index.html เรียก';
 })();
 console.log('NICC Robot UI v10');
 /* ===== ตั้งค่า ===== */
